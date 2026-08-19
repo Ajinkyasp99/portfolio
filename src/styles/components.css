@@ -1616,7 +1616,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
-  margin-bottom: var(--space-lg);
 }
 
 .project-card__tech span {
@@ -1633,69 +1632,6 @@
   border-color: rgba(0, 240, 255, 0.2);
   color: var(--accent-cyan);
   background: var(--accent-cyan-dim);
-}
-
-/* ── Case study accordion ── */
-.case-study__toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 10px 0;
-  border-top: var(--border-subtle);
-  margin-top: var(--space-sm);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--text-secondary);
-  transition: color var(--transition-fast);
-}
-
-.case-study__toggle:hover {
-  color: var(--accent-cyan);
-}
-
-.case-study__chevron {
-  transition: transform var(--transition-base);
-}
-
-.case-study__toggle[aria-expanded='true'] .case-study__chevron {
-  transform: rotate(180deg);
-}
-
-.case-study__body {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--transition-slow);
-}
-
-.case-study__body.is-open {
-  grid-template-rows: 1fr;
-}
-
-.case-study__body-inner {
-  overflow: hidden;
-}
-
-.case-study__list {
-  padding-top: var(--space-lg);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.case-study__list dt {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-cyan);
-  margin-bottom: 4px;
-}
-
-.case-study__list dd {
-  color: var(--text-secondary);
-  font-size: var(--fs-sm);
-  line-height: 1.65;
 }
 
 /* ─────────────────────────────────
