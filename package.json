@@ -7,10 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "pnpm run build && gh-pages -d dist"
+    "deploy": "echo 'Deployment is automatic: push to main and .github/workflows/deploy.yml publishes to GitHub Pages.'"
   },
   "devDependencies": {
-    "gh-pages": "^6.3.0",
     "vite": "^8.0.4"
   },
   "dependencies": {

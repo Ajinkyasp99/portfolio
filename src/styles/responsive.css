@@ -66,11 +66,19 @@
     max-width: 100%;
     margin-left: 0;
     margin-right: 0;
+    margin-bottom: var(--space-xl);
   }
 
   .terminal__body {
     padding: var(--space-md);
     font-size: var(--fs-xs);
+    min-height: 0;
+  }
+
+  .hero {
+    /* The hero runs past one screen on a phone; the tall 4xl bottom pad only
+       added dead space under the buttons. */
+    padding-bottom: var(--space-2xl);
   }
 
   .hero__name {
@@ -79,11 +87,13 @@
 
   .hero__role-wrapper {
     font-size: var(--fs-md);
+    margin-bottom: var(--space-lg);
   }
 
   .hero__quick-stats {
     gap: var(--space-xs);
     font-size: var(--fs-xs);
+    margin-bottom: var(--space-xl);
   }
 
   .hero__actions {
@@ -103,6 +113,12 @@
   }
 
   .hero__diagram {
+    display: none;
+  }
+
+  /* Absolutely positioned at the hero's bottom edge — on a phone the hero is
+     taller than the screen, so it landed on top of the action buttons. */
+  .hero__scroll-indicator {
     display: none;
   }
 
@@ -142,8 +158,12 @@
     grid-column: span 1;
   }
 
-  .architecture-canvas__svg {
-    min-width: 620px;
+  .architecture-canvas {
+    padding: var(--space-md);
+  }
+
+  .architecture-canvas__detail {
+    padding: var(--space-lg);
   }
 
   .projects__grid {
@@ -178,8 +198,16 @@
 
   .contact__panel {
     grid-template-columns: 1fr;
-    text-align: center;
     gap: var(--space-2xl);
+  }
+
+  /* Only the pitch centres — the terminal below it stays a terminal. */
+  .contact__pitch {
+    text-align: center;
+  }
+
+  .contact__pitch p {
+    margin-bottom: 0;
   }
 
   .footer__inner {
@@ -201,7 +229,7 @@
 
   .hero__status {
     font-size: var(--fs-xs);
-    padding: 4px 14px;
+    padding: 8px 14px;
   }
 
   .hero__name {
@@ -243,8 +271,16 @@
     padding: var(--space-lg);
   }
 
+  /* A 64px key column left the value too narrow to hold an email address on
+     one line, so it broke mid-word. Stack them instead. */
+  .contact-terminal__link {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
   .contact-terminal__key {
-    width: 52px;
+    width: auto;
   }
 
   .contact-terminal__value {
@@ -271,6 +307,56 @@
   }
 }
 
+/* ── Short landscape (phone turned sideways) ──
+   Only ~390px of height to work with, and the hero's desktop rhythm pushes the
+   name and CTAs two screens down. Tighten it rather than hide anything. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero {
+    padding-top: var(--navbar-height);
+    padding-bottom: var(--space-lg);
+  }
+
+  .hero__terminal {
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero__terminal .terminal__body {
+    min-height: 0;
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .hero__name {
+    font-size: clamp(2rem, 6vw, 3rem);
+    margin-bottom: var(--space-md);
+  }
+
+  .hero__greeting {
+    font-size: var(--fs-md);
+  }
+
+  .hero__accent-line {
+    margin-bottom: var(--space-md);
+  }
+
+  .hero__role-wrapper,
+  .hero__status,
+  .hero__quick-stats {
+    margin-bottom: var(--space-md);
+  }
+
+  .hero__actions {
+    flex-direction: row;
+  }
+
+  .hero__actions .btn {
+    width: auto;
+  }
+
+  .mobile-menu__links {
+    gap: var(--space-md);
+  }
+}
+
 /* ── Reduce motion for accessibility ── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -285,7 +371,9 @@
   }
 }
 
-/* ── Hide custom cursor on touch devices ── */
+/* ── Touch devices ──
+   Hover styling is dead weight here, and every control needs a finger-sized
+   hit area (~44px) even where the painted element stays small. */
 @media (hover: none) {
   body { cursor: auto; }
   .custom-cursor,
@@ -294,5 +382,73 @@
   }
   button, a, input, textarea {
     cursor: auto;
+  }
+
+  .navbar__burger {
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    margin-right: -10px;
+  }
+
+  .architecture-canvas__chip {
+    min-height: 40px;
+    padding: 8px 16px;
+  }
+
+  .architecture-canvas__node {
+    cursor: pointer;
+  }
+
+  .case-study__toggle {
+    padding: 14px 0;
+  }
+
+  .contact-terminal__row {
+    padding: 6px 12px;
+  }
+
+  .contact-terminal__link {
+    padding: 8px 0;
+  }
+
+  .contact-terminal__copy {
+    width: 44px;
+    height: 44px;
+  }
+
+  .footer__socials {
+    gap: var(--space-sm);
+  }
+
+  .footer__socials a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+  }
+
+  .mobile-link {
+    display: block;
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .navbar__logo {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: -6px;
+    padding: 0 6px;
+  }
+}
+
+/* Single-line contact rows (above the 480px stacking point) are only as tall
+   as one line of mono text — short of a finger-sized target on their own. */
+@media (hover: none) and (min-width: 481px) {
+  .contact-terminal__link {
+    min-height: 44px;
+    align-items: center;
   }
 }

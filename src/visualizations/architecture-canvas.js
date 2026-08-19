@@ -16,10 +16,105 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const NODE_W = 168;
 const NODE_H = 56;
 
+/* Narrow-screen node box — smaller, so two can sit side by side on a phone. */
+const NODE_W_NARROW = 150;
+const NODE_H_NARROW = 54;
+
+/* Below this viewport width the left-to-right diagram can only be reached
+   behind a horizontal scrollbar, so we stack it vertically instead. */
+const NARROW_BREAKPOINT = 768;
+
 function el(tag, attrs) {
   const node = document.createElementNS(SVG_NS, tag);
   for (const key in attrs) node.setAttribute(key, attrs[key]);
   return node;
+}
+
+/**
+ * Longest-path rank of every node — its row in the vertical layout. Small DAG,
+ * so plain relaxation until nothing moves beats pulling in a topological sort.
+ */
+function computeRanks(nodes, edges) {
+  const rank = Object.fromEntries(nodes.map((n) => [n.id, 0]));
+  for (let pass = 0; pass < nodes.length; pass++) {
+    let changed = false;
+    for (const { from, to } of edges) {
+      if (rank[to] < rank[from] + 1) {
+        rank[to] = rank[from] + 1;
+        changed = true;
+      }
+    }
+    if (!changed) break;
+  }
+  return rank;
+}
+
+/**
+ * Layout descriptor consumed by renderSVG. Two orientations off one graph:
+ *
+ *   horizontal — the authored 1280x520 coordinates (wide screens)
+ *   vertical   — rows derived from edge ranks, centred per row (phones)
+ *
+ * Keeping both behind one shape means the renderer, the packet animation and
+ * the hit targets are written once.
+ */
+function buildLayout(graph, vertical) {
+  if (!vertical) {
+    return {
+      vertical: false,
+      viewBox: graph.viewBox,
+      nodeW: NODE_W,
+      nodeH: NODE_H,
+      pos: Object.fromEntries(graph.nodes.map((n) => [n.id, { x: n.x, y: n.y }])),
+    };
+  }
+
+  const { nodes, edges } = graph;
+  const rank = computeRanks(nodes, edges);
+
+  const rows = [];
+  nodes.forEach((n) => {
+    (rows[rank[n.id]] ??= []).push(n);
+  });
+
+  const colGap = 16;
+  const rowGap = 42;
+  const padX = 12;
+  const padY = 14;
+  const maxCols = Math.max(...rows.map((r) => r.length));
+  const gridW = maxCols * NODE_W_NARROW + (maxCols - 1) * colGap;
+
+  const pos = {};
+  rows.forEach((row, r) => {
+    const rowW = row.length * NODE_W_NARROW + (row.length - 1) * colGap;
+    const startX = padX + (gridW - rowW) / 2 + NODE_W_NARROW / 2;
+    row.forEach((n, c) => {
+      pos[n.id] = {
+        x: startX + c * (NODE_W_NARROW + colGap),
+        y: padY + NODE_H_NARROW / 2 + r * (NODE_H_NARROW + rowGap),
+      };
+    });
+  });
+
+  const viewW = gridW + padX * 2;
+  const viewH = rows.length * NODE_H_NARROW + (rows.length - 1) * rowGap + padY * 2;
+
+  return {
+    vertical: true,
+    viewBox: `0 0 ${viewW} ${viewH}`,
+    nodeW: NODE_W_NARROW,
+    nodeH: NODE_H_NARROW,
+    pos,
+  };
+}
+
+/** Where an edge leaves `a` and meets `b`, given the layout's orientation. */
+function edgeAnchors(layout, a, b) {
+  const pa = layout.pos[a.id];
+  const pb = layout.pos[b.id];
+  return layout.vertical
+    ? { x1: pa.x, y1: pa.y + layout.nodeH / 2, x2: pb.x, y2: pb.y - layout.nodeH / 2 }
+    : { x1: pa.x + layout.nodeW / 2, y1: pa.y, x2: pb.x - layout.nodeW / 2, y2: pb.y };
 }
 
 function supportsWebGL() {
@@ -85,41 +180,44 @@ function renderChips(container, nodes, onSelect) {
 }
 
 /** Flat SVG diagram — the fallback tier. */
-function renderSVG(container, detail, syncChips) {
-  const { viewBox, nodes, edges } = architectureGraph;
+function renderSVG(container, detail, syncChips, layout) {
+  const { nodes, edges } = architectureGraph;
   const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const { nodeW, nodeH } = layout;
 
-  const svg = el('svg', { viewBox, class: 'architecture-canvas__svg', 'aria-hidden': 'true' });
+  const svg = el('svg', {
+    viewBox: layout.viewBox,
+    class: 'architecture-canvas__svg',
+    'aria-hidden': 'true',
+  });
 
   const edgeEls = edges.map(({ from, to }) => {
     const a = byId[from];
     const b = byId[to];
-    const line = el('line', {
-      x1: a.x + NODE_W / 2,
-      y1: a.y,
-      x2: b.x - NODE_W / 2,
-      y2: b.y,
-      class: 'architecture-canvas__edge',
-    });
+    const { x1, y1, x2, y2 } = edgeAnchors(layout, a, b);
+    const line = el('line', { x1, y1, x2, y2, class: 'architecture-canvas__edge' });
     svg.appendChild(line);
-    return { line, a, b };
+    return { line, a, b, x1, y1, x2, y2 };
   });
 
   const nodeEls = {};
   nodes.forEach((n) => {
-    const g = el('g', { class: `architecture-canvas__node architecture-canvas__node--${n.accent}` });
+    const { x, y } = layout.pos[n.id];
+    const g = el('g', {
+      class: `architecture-canvas__node architecture-canvas__node--${n.accent}`,
+    });
     const rect = el('rect', {
-      x: n.x - NODE_W / 2,
-      y: n.y - NODE_H / 2,
-      width: NODE_W,
-      height: NODE_H,
+      x: x - nodeW / 2,
+      y: y - nodeH / 2,
+      width: nodeW,
+      height: nodeH,
       rx: 10,
       class: 'architecture-canvas__rect',
     });
-    const label = el('text', { x: n.x, y: n.y - 4, class: 'architecture-canvas__label' });
+    const label = el('text', { x, y: y - 4, class: 'architecture-canvas__label' });
     label.textContent = n.label;
-    const sub = el('text', { x: n.x, y: n.y + 16, class: 'architecture-canvas__sublabel' });
+    const sub = el('text', { x, y: y + 16, class: 'architecture-canvas__sublabel' });
     sub.textContent = n.tags.join(' · ');
 
     g.appendChild(rect);
@@ -129,6 +227,8 @@ function renderSVG(container, detail, syncChips) {
     nodeEls[n.id] = g;
 
     g.addEventListener('mouseenter', () => activate(n));
+    // Touch has no hover — tapping a node has to do the same thing.
+    g.addEventListener('click', () => activate(n));
   });
 
   function activate(node) {
@@ -145,15 +245,13 @@ function renderSVG(container, detail, syncChips) {
   container.appendChild(svg);
 
   if (!reduceMotion) {
-    edgeEls.forEach(({ a, b }, i) => {
+    edgeEls.forEach(({ x1, y1, x2, y2 }, i) => {
       const packet = el('circle', { r: 4, class: 'architecture-canvas__packet' });
       svg.appendChild(packet);
-      const x1 = a.x + NODE_W / 2;
-      const x2 = b.x - NODE_W / 2;
-      const dist = Math.hypot(x2 - x1, b.y - a.y);
-      gsap.set(packet, { attr: { cx: x1, cy: a.y } });
+      const dist = Math.hypot(x2 - x1, y2 - y1);
+      gsap.set(packet, { attr: { cx: x1, cy: y1 } });
       gsap.to(packet, {
-        attr: { cx: x2, cy: b.y },
+        attr: { cx: x2, cy: y2 },
         duration: Math.max(1.2, dist / 140),
         ease: 'none',
         repeat: -1,
@@ -176,7 +274,8 @@ export function initArchitectureCanvas(containerSelector, detailSelector) {
   const hub = nodes.find((n) => n.hub) ?? nodes[0];
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const use3D = supportsWebGL() && !reduceMotion && window.innerWidth >= 768;
+  const narrow = window.innerWidth < NARROW_BREAKPOINT;
+  const use3D = supportsWebGL() && !reduceMotion && !narrow;
 
   // Chips render for every tier. `select` starts as a plain panel update and is
   // rebound below once the actual renderer (WebGL or SVG) is available.
@@ -187,10 +286,13 @@ export function initArchitectureCanvas(containerSelector, detailSelector) {
   };
 
   if (!use3D) {
+    const layout = buildLayout(architectureGraph, narrow);
     const stage = document.createElement('div');
-    stage.className = 'architecture-canvas__stage architecture-canvas__stage--flat';
+    stage.className = `architecture-canvas__stage architecture-canvas__stage--flat${
+      layout.vertical ? ' architecture-canvas__stage--vertical' : ''
+    }`;
     container.insertBefore(stage, container.firstChild);
-    const activate = renderSVG(stage, detail, syncChips);
+    const activate = renderSVG(stage, detail, syncChips, layout);
     select = activate;
     activate(hub);
     return;

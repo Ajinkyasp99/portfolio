@@ -42,16 +42,24 @@ function raf(time) {
 }
 requestAnimationFrame(raf);
 
-// Handle anchor clicks with Lenis
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener('click', (e) => {
-    e.preventDefault();
-    const target = document.querySelector(anchor.getAttribute('href'));
-    if (target) {
-      lenis.scrollTo(target, { offset: -40 });
-    }
+// Handle anchor clicks with Lenis. Clearing the fixed navbar is handled by
+// each section's `scroll-margin-top` (see base.css) — Lenis reads it, and so
+// does a plain browser anchor jump, so there is one source of truth.
+//
+// Bound after initNavbar (see below) so the mobile menu's own click handler
+// runs first: closing it calls lenis.start(), which resets Lenis and would
+// cancel a scroll animation started before it.
+function initAnchorLinks() {
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(anchor.getAttribute('href'));
+      if (target) {
+        lenis.scrollTo(target);
+      }
+    });
   });
-});
+}
 
 // ── Initialize Vanilla Tilt (desktop only) ──
 function initTilt() {
@@ -98,7 +106,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initArchitectureCanvas('#architecture-canvas', '#architecture-detail');
 
   // Core
-  initNavbar();
+  initNavbar(lenis);
+  initAnchorLinks();
   initCursor();
   initTyping();
   initDynamicExperience();

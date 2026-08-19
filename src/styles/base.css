@@ -125,6 +125,16 @@ input, textarea {
 .section {
   padding: var(--space-section) 0;
   position: relative;
+  /* Anchor jumps must clear the fixed navbar, or the heading lands under it. */
+  scroll-margin-top: calc(var(--navbar-height) + 1rem);
+}
+
+/* ── Pointer-capability text swaps ── */
+.hint--touch { display: none; }
+
+@media (hover: none) {
+  .hint--pointer { display: none; }
+  .hint--touch { display: inline; }
 }
 
 /* ── Section Header ── */

@@ -151,12 +151,18 @@
   justify-content: center;
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--transition-base);
+  /* visibility (not just opacity) so the links leave the tab order when closed */
+  visibility: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(var(--navbar-height) + var(--space-lg)) var(--container-padding) var(--space-2xl);
+  transition: opacity var(--transition-base), visibility var(--transition-base);
 }
 
 .mobile-menu.active {
   opacity: 1;
   pointer-events: all;
+  visibility: visible;
 }
 
 .mobile-menu__links {
@@ -164,6 +170,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-xl);
+  margin: auto 0;
 }
 
 .mobile-link {
@@ -194,12 +201,16 @@
 .hero {
   position: relative;
   min-height: 100vh;
+  /* svh tracks the *small* viewport, so a mobile browser's retracting URL bar
+     can't leave the hero taller than the screen it was measured against. */
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   padding-top: var(--navbar-height);
   padding-bottom: var(--space-4xl);
+  scroll-margin-top: var(--navbar-height);
 }
 
 /* ── Animated mesh grid background ── */
@@ -302,6 +313,9 @@
   font-size: var(--fs-sm);
   line-height: 1.6;
   min-height: 80px;
+  /* Terminals read left-aligned no matter how the surrounding column is set —
+     the narrow breakpoints centre the hero and contact panel text. */
+  text-align: left;
 }
 
 .terminal__line {
@@ -1086,6 +1100,16 @@
   display: block;
 }
 
+/* Narrow screens get the same graph re-ranked top-to-bottom, so it fits the
+   column outright rather than hiding two thirds of itself behind a scrollbar. */
+.architecture-canvas__stage--vertical {
+  overflow: visible;
+}
+
+.architecture-canvas__stage--vertical .architecture-canvas__svg {
+  min-width: 0;
+}
+
 .architecture-canvas__rect {
   fill: var(--node-bg);
   stroke: var(--node-border);
@@ -1757,6 +1781,7 @@
   color: var(--accent-green);
   flex-shrink: 0;
   width: 64px;
+  white-space: nowrap;
 }
 
 .contact-terminal__value {

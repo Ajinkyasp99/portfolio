@@ -1,6 +1,12 @@
 import { gsap } from 'gsap';
 
-export function initNavbar() {
+/**
+ * @param {import('lenis').default} [lenis] Smooth-scroll instance. The mobile
+ *   menu has to pause it while open — Lenis drives scrolling from wheel/touch
+ *   events, so `body { overflow: hidden }` alone does not hold the page still
+ *   behind the overlay on touch devices.
+ */
+export function initNavbar(lenis) {
   const navbar = document.getElementById('navbar');
   const burger = document.getElementById('nav-burger');
   const mobileMenu = document.getElementById('mobile-menu');
@@ -47,37 +53,53 @@ export function initNavbar() {
   sections.forEach((section) => observer.observe(section));
 
   // ── Mobile menu ──
-  burger.addEventListener('click', () => {
-    const isActive = mobileMenu.classList.toggle('active');
-    burger.classList.toggle('active');
-    document.body.style.overflow = isActive ? 'hidden' : '';
+  burger.setAttribute('aria-expanded', 'false');
+  burger.setAttribute('aria-controls', 'mobile-menu');
+  mobileMenu.setAttribute('aria-hidden', 'true');
 
-    if (isActive) {
+  function setMenu(open) {
+    mobileMenu.classList.toggle('active', open);
+    burger.classList.toggle('active', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    mobileMenu.setAttribute('aria-hidden', String(!open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) lenis?.stop();
+    else lenis?.start();
+
+    if (open) {
       // Entrance animation
-      gsap.fromTo('.mobile-link', 
+      gsap.fromTo(
+        '.mobile-link',
         { y: 30, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'power3.out', delay: 0.2 }
       );
+    } else {
+      // Reset animation states
+      gsap.set('.mobile-link', { opacity: 0, y: 30 });
     }
+  }
+
+  burger.addEventListener('click', () => {
+    setMenu(!mobileMenu.classList.contains('active'));
   });
 
   mobileLinks.forEach((link) => {
-    link.addEventListener('click', () => {
-      burger.classList.remove('active');
-      mobileMenu.classList.remove('active');
-      document.body.style.overflow = '';
-      
-      // Reset animation states
-      gsap.set('.mobile-link', { opacity: 0, y: 30 });
-    });
+    // The anchor handler in main.js scrolls; closing first means Lenis is
+    // running again by the time it does.
+    link.addEventListener('click', () => setMenu(false));
   });
 
   // ── Close mobile menu on Escape ──
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
-      burger.classList.remove('active');
-      mobileMenu.classList.remove('active');
-      document.body.style.overflow = '';
+      setMenu(false);
     }
+  });
+
+  // ── Close if the viewport grows past the burger breakpoint ──
+  const wide = window.matchMedia('(min-width: 1025px)');
+  wide.addEventListener('change', (e) => {
+    if (e.matches && mobileMenu.classList.contains('active')) setMenu(false);
   });
 }
