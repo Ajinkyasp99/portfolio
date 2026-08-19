@@ -1451,6 +1451,37 @@
   gap: var(--space-sm);
 }
 
+/* Grouped variant — a long stack reads as noise unstructured, so the roles
+   that carry one label each cluster (databases, streaming, …). Roles with only
+   a handful of tags keep the plain flat row. */
+.timeline__tech--grouped {
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.timeline__tech-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Specificity beats the `.timeline__tech span` pill styling above.
+   flex-basis pushes the label onto its own line, so tags wrap underneath it
+   at any width instead of fighting for room beside it. */
+.timeline__tech .timeline__tech-label {
+  flex-basis: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  opacity: 0.8;
+}
+
 .timeline__tech span {
   padding: 3px 10px;
   border-radius: var(--radius-full);
@@ -1466,6 +1497,13 @@
   border-color: rgba(0, 240, 255, 0.2);
   color: var(--accent-cyan);
   background: var(--accent-cyan-dim);
+}
+
+/* The label is not a pill — keep the tag hover treatment off it. */
+.timeline__tech .timeline__tech-label:hover {
+  background: none;
+  border: 0;
+  color: var(--text-tertiary);
 }
 
 /* ─────────────────────────────────
