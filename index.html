@@ -10,6 +10,7 @@
   <meta property="og:title" content="Ajinkya Patil — Software Developer" />
   <meta property="og:description" content="Building Robust Backends & Intelligent Systems." />
   <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -23,9 +24,10 @@
       </a>
       <ul class="navbar__links" id="nav-links">
         <li><a href="#about" class="nav-link" data-text="About">About</a></li>
-        <li><a href="#skills" class="nav-link" data-text="Skills">Skills</a></li>
+        <li><a href="#overview" class="nav-link" data-text="Overview">Overview</a></li>
+        <li><a href="#systems" class="nav-link" data-text="Systems">Systems</a></li>
+        <li><a href="#projects" class="nav-link" data-text="Work">Work</a></li>
         <li><a href="#experience" class="nav-link" data-text="Experience">Experience</a></li>
-        <li><a href="#projects" class="nav-link" data-text="Projects">Projects</a></li>
         <li><a href="#contact" class="nav-link" data-text="Contact">Contact</a></li>
       </ul>
       <button class="navbar__burger" id="nav-burger" aria-label="Toggle menu">
@@ -38,58 +40,88 @@
   <div class="mobile-menu" id="mobile-menu">
     <ul class="mobile-menu__links">
       <li><a href="#about" class="mobile-link">About</a></li>
-      <li><a href="#skills" class="mobile-link">Skills</a></li>
+      <li><a href="#overview" class="mobile-link">Overview</a></li>
+      <li><a href="#systems" class="mobile-link">Systems</a></li>
+      <li><a href="#projects" class="mobile-link">Work</a></li>
       <li><a href="#experience" class="mobile-link">Experience</a></li>
-      <li><a href="#projects" class="mobile-link">Projects</a></li>
       <li><a href="#contact" class="mobile-link">Contact</a></li>
     </ul>
   </div>
 
-  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <!-- ═══════════════════ HERO — Engineering Command Center ═══════════════════ -->
   <section id="hero" class="hero">
     <div class="hero__mesh" aria-hidden="true"></div>
-    <div class="hero__content">
-      <div class="hero__terminal">
-        <div class="terminal__header">
-          <div class="terminal__dots">
-            <span class="terminal__dot terminal__dot--red"></span>
-            <span class="terminal__dot terminal__dot--yellow"></span>
-            <span class="terminal__dot terminal__dot--green"></span>
+    <canvas id="hero-canvas" class="hero__canvas" aria-hidden="true"></canvas>
+    <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
+    <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
+
+    <div class="hero__content hero__content--grid">
+      <div class="hero__intro">
+        <div class="hero__terminal">
+          <div class="terminal__header">
+            <div class="terminal__dots">
+              <span class="terminal__dot terminal__dot--red"></span>
+              <span class="terminal__dot terminal__dot--yellow"></span>
+              <span class="terminal__dot terminal__dot--green"></span>
+            </div>
+            <span class="terminal__title">ajinkya@portfolio:~</span>
           </div>
-          <span class="terminal__title">ajinkya@portfolio:~</span>
-        </div>
-        <div class="terminal__body">
-          <div class="terminal__line">
-            <span class="terminal__prompt">➜</span>
-            <span class="terminal__path">~</span>
-            <span id="typing-text" class="terminal__typing"></span>
-            <span id="cursor" class="terminal__cursor">█</span>
+          <div class="terminal__body">
+            <div class="terminal__line">
+              <span class="terminal__prompt">➜</span>
+              <span class="terminal__path">~</span>
+              <span id="typing-text" class="terminal__typing"></span>
+              <span id="cursor" class="terminal__cursor">█</span>
+            </div>
           </div>
         </div>
+
+        <p class="hero__greeting" id="hero-greeting">Hey, I'm</p>
+        <h1 class="hero__name" id="hero-name">
+          <span class="hero__name-line">Ajinkya</span>
+          <span class="hero__name-line hero__name-line--accent">Patil<span class="hero__dot">.</span></span>
+        </h1>
+        <div class="hero__accent-line" id="hero-accent-line"></div>
+        <div class="hero__role-wrapper" id="hero-roles">
+          <span class="hero__role-prefix">I'm a</span>
+          <span class="hero__role" id="hero-role">Backend Engineer</span>
+        </div>
+
+        <div class="hero__status" id="hero-status" role="status" aria-label="System status">
+          <span class="hero__status-item"><span class="hero__status-dot"></span>Backend <em>Online</em></span>
+          <span class="hero__status-item"><span class="hero__status-dot"></span>Realtime <em>Active</em></span>
+          <span class="hero__status-item"><span class="hero__status-dot"></span>IoT <em>Connected</em></span>
+          <span class="hero__status-item"><span class="hero__status-dot"></span>Cloud <em>Operational</em></span>
+          <span class="hero__status-item"><span class="hero__status-dot hero__status-dot--build"></span>Building <em>Always</em></span>
+        </div>
+
+        <div class="hero__quick-stats" id="hero-stats">
+          <span class="hero__stat"><strong data-years-label>4+</strong> Years</span>
+          <span class="hero__stat-divider">/</span>
+          <span class="hero__stat"><strong>Backend</strong> Engineer</span>
+          <span class="hero__stat-divider">/</span>
+          <span class="hero__stat"><strong>Linux</strong> Native</span>
+        </div>
+        <div class="hero__actions" id="hero-actions">
+          <a href="#projects" class="btn btn--primary magnetic-btn">
+            <span>Explore My Work</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#systems" class="btn btn--secondary magnetic-btn">
+            <span>View Architecture</span>
+          </a>
+        </div>
       </div>
-      <p class="hero__greeting" id="hero-greeting">Hey, I'm</p>
-      <h1 class="hero__name" id="hero-name">
-        <span class="hero__name-line">Ajinkya</span>
-        <span class="hero__name-line hero__name-line--accent">Patil<span class="hero__dot">.</span></span>
-      </h1>
-      <div class="hero__accent-line" id="hero-accent-line"></div>
-      <div class="hero__role-wrapper" id="hero-roles">
-        <span class="hero__role-prefix">I build</span>
-        <span class="hero__role" id="hero-role">Scalable Backend Systems</span>
+
+      <div class="hero__diagram">
+        <span class="hero__diagram-label">System Layers</span>
+        <div class="engineering-stack" id="engineering-stack"></div>
       </div>
-      <div class="hero__quick-stats" id="hero-stats">
-        <span class="hero__stat"><strong>4+</strong> Years</span>
-        <span class="hero__stat-divider">/</span>
-        <span class="hero__stat"><strong>Backend</strong> Engineer</span>
-        <span class="hero__stat-divider">/</span>
-        <span class="hero__stat"><strong>Linux</strong> Native</span>
-      </div>
-      <div class="hero__actions" id="hero-actions">
-        <a href="#projects" class="btn btn--primary magnetic-btn">
-          <span>Explore My Work</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
+    </div>
+
+    <div class="hero__scroll-indicator" id="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-mouse"><div class="scroll-mouse__wheel"></div></div>
     </div>
   </section>
 
@@ -111,7 +143,7 @@
             </div>
             <div class="about__bio">
               <h3>Ajinkya Sanjay Patil</h3>
-              <p>Software Developer with <strong id="dynamic-years">4+</strong> years of experience building scalable, high-performance backend systems. I specialize in designing microservices, real-time data pipelines, and deploying local AI solutions — all on <strong>Ubuntu Linux</strong> environments.</p>
+              <p>Software Developer with <strong data-years-label>4+</strong> years of experience building scalable, high-performance backend systems. I specialize in designing microservices, real-time data pipelines, and deploying local AI solutions — all on <strong>Ubuntu Linux</strong> environments.</p>
             </div>
           </div>
         </div>
@@ -138,7 +170,8 @@
         <div class="about__card about__card--stats bento-item" data-tilt>
           <div class="stat-grid">
             <div class="stat">
-              <span class="stat__number" id="stat-years" data-start-date="2022-02-01">0</span><span class="stat__suffix">+</span>
+              <!-- Value is set from data/profile.js on load; this is only the pre-JS placeholder. -->
+              <span class="stat__number" id="stat-years">4</span><span class="stat__suffix">+</span>
               <span class="stat__label">Years Exp.</span>
             </div>
             <div class="stat">
@@ -159,152 +192,30 @@
     </div>
   </section>
 
-  <!-- ═══════════════════ SKILLS ═══════════════════ -->
-  <section id="skills" class="section skills">
+  <!-- ═══════════════════ ENGINEERING OVERVIEW — Bento ═══════════════════ -->
+  <section id="overview" class="section overview">
     <div class="container">
       <div class="section__header">
-        <span class="section__tag">&lt;skills&gt;</span>
-        <h2 class="section__title">Tech Stack</h2>
+        <span class="section__tag">&lt;overview&gt;</span>
+        <h2 class="section__title">What I Engineer</h2>
         <div class="section__line"></div>
       </div>
-      <div class="skills__bento">
-        <!-- Backend & Core -->
-        <div class="skill-card skill-card--large bento-item" data-tilt>
-          <div class="skill-card__glow-line"></div>
-          <div class="skill-card__header">
-            <div class="skill-card__icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <div class="skill-card__title-group">
-              <h3>Backend & Core</h3>
-              <span class="skill-card__level">Expert</span>
-            </div>
-          </div>
-          <div class="skill-card__tags">
-            <span class="skill-tag" data-proficiency="95">Python</span>
-            <span class="skill-tag" data-proficiency="80">JavaScript</span>
-            <span class="skill-tag" data-proficiency="72">TypeScript</span>
-            <span class="skill-tag" data-proficiency="92">Django</span>
-            <span class="skill-tag" data-proficiency="75">Flask</span>
-            <span class="skill-tag" data-proficiency="70">Node.js</span>
-          </div>
-          <div class="skill-card__bar">
-            <div class="skill-bar" style="--bar-width: 95%"></div>
-          </div>
-        </div>
+      <div class="overview__grid" id="overview-grid"></div>
+    </div>
+  </section>
 
-        <!-- Data & Streaming -->
-        <div class="skill-card bento-item" data-tilt>
-          <div class="skill-card__glow-line"></div>
-          <div class="skill-card__header">
-            <div class="skill-card__icon skill-card__icon--cyan">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-            </div>
-            <div class="skill-card__title-group">
-              <h3>Data & Streaming</h3>
-              <span class="skill-card__level skill-card__level--advanced">Advanced</span>
-            </div>
-          </div>
-          <div class="skill-card__tags">
-            <span class="skill-tag" data-proficiency="90">PostgreSQL</span>
-            <span class="skill-tag" data-proficiency="78">InfluxDB</span>
-            <span class="skill-tag" data-proficiency="72">MongoDB</span>
-            <span class="skill-tag" data-proficiency="85">Redis</span>
-            <span class="skill-tag" data-proficiency="82">Kafka</span>
-            <span class="skill-tag" data-proficiency="70">MQTT</span>
-          </div>
-          <div class="skill-card__bar">
-            <div class="skill-bar" style="--bar-width: 90%"></div>
-          </div>
-        </div>
-
-        <!-- DevOps & Cloud -->
-        <div class="skill-card bento-item" data-tilt>
-          <div class="skill-card__glow-line"></div>
-          <div class="skill-card__header">
-            <div class="skill-card__icon skill-card__icon--purple">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-            </div>
-            <div class="skill-card__title-group">
-              <h3>DevOps & Cloud</h3>
-              <span class="skill-card__level skill-card__level--proficient">Proficient</span>
-            </div>
-          </div>
-          <div class="skill-card__tags">
-            <span class="skill-tag" data-proficiency="88">Docker</span>
-            <span class="skill-tag" data-proficiency="82">Docker Swarm</span>
-            <span class="skill-tag" data-proficiency="78">CI/CD</span>
-            <span class="skill-tag" data-proficiency="75">AWS EC2</span>
-            <span class="skill-tag" data-proficiency="72">AWS S3</span>
-            <span class="skill-tag" data-proficiency="70">AWS RDS</span>
-          </div>
-          <div class="skill-card__bar">
-            <div class="skill-bar" style="--bar-width: 82%"></div>
-          </div>
-        </div>
-
-        <!-- Task Queues -->
-        <div class="skill-card skill-card--small bento-item" data-tilt>
-          <div class="skill-card__glow-line"></div>
-          <div class="skill-card__header">
-            <div class="skill-card__icon skill-card__icon--green">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            </div>
-            <div class="skill-card__title-group">
-              <h3>Task Queues</h3>
-              <span class="skill-card__level skill-card__level--advanced">Advanced</span>
-            </div>
-          </div>
-          <div class="skill-card__tags">
-            <span class="skill-tag" data-proficiency="88">Celery</span>
-            <span class="skill-tag" data-proficiency="80">Celery Beat</span>
-          </div>
-        </div>
-
-        <!-- Architecture -->
-        <div class="skill-card skill-card--small skill-card--architecture bento-item" data-tilt>
-          <div class="skill-card__glow-line"></div>
-          <div class="skill-card__header">
-            <div class="skill-card__icon skill-card__icon--orange">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            </div>
-            <div class="skill-card__title-group">
-              <h3>Architecture</h3>
-              <span class="skill-card__level skill-card__level--advanced">Advanced</span>
-            </div>
-          </div>
-          <div class="skill-card__tags">
-            <span class="skill-tag" data-proficiency="90">REST APIs</span>
-            <span class="skill-tag" data-proficiency="82">WebSockets</span>
-            <span class="skill-tag" data-proficiency="85">Microservices</span>
-          </div>
-        </div>
-
-        <!-- AI & Environment -->
-        <div class="skill-card skill-card--wide bento-item" data-tilt>
-          <div class="skill-card__glow-line"></div>
-          <div class="skill-card__header">
-            <div class="skill-card__icon skill-card__icon--pink">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.57-3.25 3.93a1 1 0 0 0-.75.97V13"/><circle cx="12" cy="17" r="3"/><path d="M5 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M19 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M5 8v3a4 4 0 0 0 4 4"/><path d="M19 8v3a4 4 0 0 1-4 4"/></svg>
-            </div>
-            <div class="skill-card__title-group">
-              <h3>AI & Environment</h3>
-              <span class="skill-card__level skill-card__level--proficient">Proficient</span>
-            </div>
-          </div>
-          <div class="skill-card__tags">
-            <span class="skill-tag" data-proficiency="80">Ollama</span>
-            <span class="skill-tag" data-proficiency="75">Hugging Face</span>
-            <span class="skill-tag" data-proficiency="72">Qwen Models</span>
-            <span class="skill-tag" data-proficiency="68">VRAM Optimization</span>
-            <span class="skill-tag" data-proficiency="90">Ubuntu Linux</span>
-            <span class="skill-tag" data-proficiency="78">Telegraf</span>
-          </div>
-          <div class="skill-card__bar">
-            <div class="skill-bar" style="--bar-width: 78%"></div>
-          </div>
-        </div>
+  <!-- ═══════════════════ SYSTEMS I'VE BUILT — Architecture Canvas ═══════════════════ -->
+  <section id="systems" class="section systems">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">&lt;systems&gt;</span>
+        <h2 class="section__title">Systems I've Built</h2>
+        <p class="systems__subtitle">The real-time monitoring pipeline behind CarbonMinus's platform — from device to dashboard.</p>
+        <div class="section__line"></div>
       </div>
+      <div class="architecture-canvas" id="architecture-canvas"></div>
+      <div class="architecture-canvas__detail" id="architecture-detail"></div>
+      <p class="architecture-canvas__hint">Hover a panel in the scene, or pick a stage above to inspect it.</p>
     </div>
   </section>
 
@@ -425,112 +336,35 @@
             <h4 class="timeline__company">TSSM's Pd. Vasantdada Patil Institute of Technology</h4>
           </div>
         </div>
+
+        <!-- Diploma -->
+        <div class="timeline__item timeline__item--education" data-tilt data-tilt-max="5" data-tilt-speed="400">
+          <div class="timeline__dot timeline__dot--edu"></div>
+          <div class="timeline__content">
+            <div class="timeline__meta">
+              <span class="timeline__date">2015 — 2018</span>
+              <span class="timeline__location">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Jalgaon
+              </span>
+            </div>
+            <h3 class="timeline__role">Diploma</h3>
+            <h4 class="timeline__company">G.H. Raisoni Polytechnic</h4>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════ PROJECTS ═══════════════════ -->
+  <!-- ═══════════════════ PROJECTS — Case Studies ═══════════════════ -->
   <section id="projects" class="section projects">
     <div class="container">
       <div class="section__header">
         <span class="section__tag">&lt;projects&gt;</span>
-        <h2 class="section__title">Featured Work</h2>
+        <h2 class="section__title">Case Studies</h2>
         <div class="section__line"></div>
       </div>
-      <div class="projects__grid">
-        <!-- P2P Overlay Network -->
-        <div class="project-card bento-item" data-tilt data-tilt-max="8">
-          <div class="project-card__number">01</div>
-          <div class="project-card__glow"></div>
-          <div class="project-card__header">
-            <div class="project-card__icon">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            </div>
-            <span class="project-card__badge">POC Phase</span>
-          </div>
-          <h3 class="project-card__title">P2P Overlay Network</h3>
-          <p class="project-card__desc">Designing a peer-to-peer overlay network for low-end IoT devices — enabling remote access, terminal control, OTA updates, and real-time monitoring.</p>
-          <div class="project-card__tech">
-            <span>NATS</span><span>Ansible</span><span>RabbitMQ</span><span>Django</span><span>React.js</span><span>Node.js</span>
-          </div>
-          <div class="project-card__features">
-            <div class="feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Overlay network architecture</span>
-            </div>
-            <div class="feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>IP range allocation strategies</span>
-            </div>
-            <div class="feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Secure device identification</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Energy Management AI Agent -->
-        <div class="project-card bento-item" data-tilt data-tilt-max="8">
-          <div class="project-card__number">02</div>
-          <div class="project-card__glow"></div>
-          <div class="project-card__header">
-            <div class="project-card__icon project-card__icon--purple">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            </div>
-            <span class="project-card__badge project-card__badge--purple">AI Agent</span>
-          </div>
-          <h3 class="project-card__title">Energy Management AI Agent</h3>
-          <p class="project-card__desc">Domain-specific AI agent capable of retrieving plant consumption data and navigating complex energy dashboards autonomously.</p>
-          <div class="project-card__tech">
-            <span>Python</span><span>LLM</span><span>Ollama</span><span>Hugging Face</span><span>Django</span>
-          </div>
-          <div class="project-card__features">
-            <div class="feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Natural language data retrieval</span>
-            </div>
-            <div class="feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Dashboard navigation</span>
-            </div>
-            <div class="feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Local LLM deployment</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Research Paper Platform -->
-        <div class="project-card bento-item" data-tilt data-tilt-max="8">
-          <div class="project-card__number">03</div>
-          <div class="project-card__glow"></div>
-          <div class="project-card__header">
-            <div class="project-card__icon project-card__icon--green">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-            </div>
-            <span class="project-card__badge project-card__badge--green">Platform</span>
-          </div>
-          <h3 class="project-card__title">Research Paper Platform</h3>
-          <p class="project-card__desc">Technical roadmap and submission platform for academic research papers with robust review workflows and publishing pipelines.</p>
-          <div class="project-card__tech">
-            <span>Django</span><span>PostgreSQL</span><span>REST API</span><span>Celery</span>
-          </div>
-          <div class="project-card__features">
-            <div class="feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Paper submission pipeline</span>
-            </div>
-            <div class="feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Review workflow system</span>
-            </div>
-            <div class="feature-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Technical roadmap tools</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="projects__grid" id="projects-grid"></div>
     </div>
   </section>
 
@@ -566,6 +400,17 @@
           </div>
         </div>
         <div class="currently__card bento-item" data-tilt>
+          <div class="currently__status currently__status--explore">
+            <span class="currently__dot currently__dot--explore"></span>
+            <span>Exploring</span>
+          </div>
+          <h3 class="currently__title">Data Infrastructure at Scale</h3>
+          <p class="currently__desc">Evaluating stream processing and managed cloud data infrastructure — where something like Spark or managed Kafka fits next to what's already in production.</p>
+          <div class="currently__tags">
+            <span>Spark</span><span>TimescaleDB</span><span>AWS MSK</span><span>AWS Kinesis</span>
+          </div>
+        </div>
+        <div class="currently__card bento-item" data-tilt>
           <div class="currently__status currently__status--open">
             <span class="currently__dot currently__dot--open"></span>
             <span>Open To</span>
@@ -580,55 +425,74 @@
     </div>
   </section>
 
-  <!-- ═══════════════════ CONTACT ═══════════════════ -->
+  <!-- ═══════════════════ CONTACT — Terminal Panel ═══════════════════ -->
   <section id="contact" class="section contact">
     <div class="container">
       <div class="section__header">
         <span class="section__tag">&lt;contact&gt;</span>
-        <h2 class="section__title">Get In Touch</h2>
+        <h2 class="section__title">Open a Channel</h2>
         <div class="section__line"></div>
       </div>
-      <div class="contact__centered">
-        <div class="contact__info">
-          <h3>Let's build something <span class="text-gradient">great together</span>.</h3>
-          <p>I'm always open to discussing new projects, ideas, or opportunities to be part of something meaningful.</p>
-          <div class="contact__links">
-            <a href="mailto:ajinkyaspatil99@gmail.com" class="contact-link magnetic-btn">
-              <div class="contact-link__icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              </div>
-              <div class="contact-link__text">
-                <span class="contact-link__label">Email</span>
-                <span class="contact-link__value">ajinkyaspatil99@gmail.com</span>
-              </div>
-            </a>
-            <a href="tel:+917350914633" class="contact-link magnetic-btn">
-              <div class="contact-link__icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </div>
-              <div class="contact-link__text">
-                <span class="contact-link__label">Phone</span>
-                <span class="contact-link__value">+91 7350914633</span>
-              </div>
-            </a>
-            <a href="https://github.com/Ajinkyasp99" target="_blank" class="contact-link magnetic-btn">
-              <div class="contact-link__icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-              </div>
-              <div class="contact-link__text">
-                <span class="contact-link__label">GitHub</span>
-                <span class="contact-link__value">github.com/Ajinkyasp99</span>
-              </div>
-            </a>
-            <a href="https://www.linkedin.com/in/ajinkya-patil-0a1136228" target="_blank" class="contact-link magnetic-btn">
-              <div class="contact-link__icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              </div>
-              <div class="contact-link__text">
-                <span class="contact-link__label">LinkedIn</span>
-                <span class="contact-link__value">linkedin.com/in/ajinkya-patil-0a1136228</span>
-              </div>
-            </a>
+      <div class="contact__panel">
+        <div class="contact__pitch">
+          <h3>Engineering problems <span class="text-gradient">are welcome</span>.</h3>
+          <p>Backend, distributed systems, IoT, or cloud infrastructure — if it involves designing something that has to scale, I'd like to hear about it.</p>
+        </div>
+
+        <div class="contact-terminal">
+          <div class="terminal__header">
+            <div class="terminal__dots">
+              <span class="terminal__dot terminal__dot--red"></span>
+              <span class="terminal__dot terminal__dot--yellow"></span>
+              <span class="terminal__dot terminal__dot--green"></span>
+            </div>
+            <span class="terminal__title">ajinkya@portfolio:~/contact</span>
+          </div>
+          <div class="terminal__body">
+            <div class="terminal__line">
+              <span class="terminal__prompt">➜</span>
+              <span class="terminal__path">~/contact</span>
+              <span class="terminal__typing">cat reach-me.txt</span>
+            </div>
+
+            <ul class="contact-terminal__list">
+              <li class="contact-terminal__row">
+                <a href="mailto:ajinkyaspatil99@gmail.com" class="contact-terminal__link">
+                  <span class="contact-terminal__key">email</span>
+                  <span class="contact-terminal__value">ajinkyaspatil99@gmail.com</span>
+                </a>
+                <button type="button" class="contact-terminal__copy" data-copy="ajinkyaspatil99@gmail.com" aria-label="Copy email address">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </li>
+              <li class="contact-terminal__row">
+                <a href="tel:+917350914633" class="contact-terminal__link">
+                  <span class="contact-terminal__key">phone</span>
+                  <span class="contact-terminal__value">+91 7350914633</span>
+                </a>
+                <button type="button" class="contact-terminal__copy" data-copy="+917350914633" aria-label="Copy phone number">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </li>
+              <li class="contact-terminal__row">
+                <a href="https://github.com/Ajinkyasp99" target="_blank" class="contact-terminal__link">
+                  <span class="contact-terminal__key">github</span>
+                  <span class="contact-terminal__value">github.com/Ajinkyasp99</span>
+                </a>
+              </li>
+              <li class="contact-terminal__row">
+                <a href="https://www.linkedin.com/in/ajinkya-patil-0a1136228" target="_blank" class="contact-terminal__link">
+                  <span class="contact-terminal__key">linkedin</span>
+                  <span class="contact-terminal__value">linkedin.com/in/ajinkya-patil-0a1136228</span>
+                </a>
+              </li>
+            </ul>
+
+            <div class="terminal__line contact-terminal__status">
+              <span class="hero__status-dot"></span>
+              <span class="terminal__path">status:</span>
+              <span class="contact-terminal__status-value">open to new roles</span>
+            </div>
           </div>
         </div>
       </div>

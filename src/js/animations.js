@@ -10,6 +10,7 @@
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { roles } from '../data/roles.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -100,6 +101,12 @@ export function initAnimations() {
       stagger: 0.1,
       ease: 'power3.out',
     }, '-=0.2')
+    .from('.hero__diagram', {
+      x: 30,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power3.out',
+    }, '-=0.4')
     .from('#scroll-indicator', {
       opacity: 0,
       duration: 0.8,
@@ -131,43 +138,50 @@ export function initAnimations() {
   );
 
   // ── Stats counter ──
+  // The markup already carries the correct final number, so the count-up starts
+  // from 0 here rather than in the HTML. If this trigger never fires the stat
+  // simply stays correct instead of being stranded at 0.
   gsap.utils.toArray('.stat__number').forEach((el) => {
     const target = parseInt(el.dataset.count, 10);
+    if (Number.isNaN(target)) return;
+
     ScrollTrigger.create({
       trigger: el,
       start: 'top 92%',
       once: true,
       onEnter: () => {
-        gsap.to(el, {
-          textContent: target,
+        const counter = { value: 0 };
+        el.textContent = '0';
+        gsap.to(counter, {
+          value: target,
           duration: 2,
           ease: 'power2.out',
-          snap: { textContent: 1 },
-          onUpdate: function () {
-            el.textContent = Math.round(this.targets()[0].textContent);
+          onUpdate: () => {
+            el.textContent = Math.round(counter.value);
+          },
+          onComplete: () => {
+            el.textContent = target;
           },
         });
       },
     });
   });
 
-  // ── Skill cards ──
+  // ── Engineering overview cards ──
   revealOnScroll(
-    '.skill-card', '.skills__bento',
+    '.overview-card', '.overview__grid',
     { y: 40, opacity: 0 },
     { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' },
-    0.1
+    0.08
   );
 
-  // ── Skill bars fill ──
-  gsap.utils.toArray('.skill-bar').forEach((bar) => {
-    ScrollTrigger.create({
-      trigger: bar,
-      start: 'top 92%',
-      once: true,
-      onEnter: () => bar.classList.add('animated'),
-    });
-  });
+  // ── Architecture canvas ──
+  revealOnScroll(
+    '.architecture-canvas, .architecture-canvas__detail', '.systems',
+    { y: 30, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' },
+    0.1
+  );
 
   // ── Timeline items ──
   gsap.utils.toArray('.timeline__item').forEach((item, i) => {
@@ -196,18 +210,18 @@ export function initAnimations() {
     0.15
   );
 
-  // ── Contact info ──
+  // ── Contact pitch ──
   revealOnScroll(
-    '.contact__info', '.contact__centered',
+    '.contact__pitch', '.contact__panel',
     { y: 30, opacity: 0 },
     { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' },
     0
   );
 
-  // ── Contact links ──
+  // ── Contact terminal rows ──
   revealOnScroll(
-    '.contact-link', '.contact__links',
-    { y: 20, opacity: 0 },
+    '.contact-terminal__row', '.contact-terminal__list',
+    { y: 16, opacity: 0 },
     { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' },
     0.08
   );
@@ -220,26 +234,8 @@ export function initAnimations() {
     0.15
   );
 
-  // ── Skill tag proficiency fills ──
-  gsap.utils.toArray('.skill-tag__fill').forEach((fill) => {
-    const tag = fill.parentElement;
-    const proficiency = tag.dataset.proficiency || '0';
-    ScrollTrigger.create({
-      trigger: tag,
-      start: 'top 95%',
-      once: true,
-      onEnter: () => {
-        gsap.to(fill, {
-          width: `${proficiency}%`,
-          duration: 1.2,
-          ease: 'power2.out',
-        });
-      },
-    });
-  });
-
   // ── Parallax on gradient orbs ──
-  gsap.utils.toArray('.about::before, .skills::before, .projects::before').forEach(() => {
+  gsap.utils.toArray('.about::before, .overview::before, .projects::before').forEach(() => {
     // Pseudo-elements can't be animated with GSAP directly,
     // so we use scroll-linked transforms on sections
   });
@@ -278,15 +274,6 @@ export function initAnimations() {
 function initRoleRotation() {
   const roleEl = document.getElementById('hero-role');
   if (!roleEl) return;
-
-  const roles = [
-    'Scalable Backend Systems',
-    'Distributed Data Pipelines',
-    'Real-time IoT Platforms',
-    'Local AI Infrastructure',
-    'Microservice Architectures',
-    'Docker Swarm Clusters',
-  ];
 
   let currentIdx = 0;
 

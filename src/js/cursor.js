@@ -35,7 +35,7 @@ export function initCursor() {
   animate();
 
   // Hover detection for interactive elements
-  const interactiveSelectors = 'a, button, input, textarea, .bento-item, .timeline__content, .skill-tag';
+  const interactiveSelectors = 'a, button, input, textarea, .bento-item, .timeline__content, .architecture-canvas__node, .engineering-stack__plate';
   
   document.addEventListener('mouseover', (e) => {
     if (e.target.closest(interactiveSelectors)) {

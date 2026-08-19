@@ -94,4 +94,13 @@
   --container-max: 1200px;
   --container-padding: clamp(1.25rem, 4vw, 2.5rem);
   --navbar-height: 72px;
+
+  /* ── Diagram / Architecture Canvas ── */
+  --node-bg: rgba(16, 16, 30, 0.85);
+  --node-border: rgba(255, 255, 255, 0.12);
+  --node-border-active: var(--accent-cyan);
+  --edge-color: rgba(255, 255, 255, 0.14);
+  --edge-color-active: var(--accent-cyan);
+  --packet-duration: 2.4s;
+  --packet-size: 6px;
 }

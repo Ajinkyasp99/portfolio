@@ -130,7 +130,7 @@ input, textarea {
 /* ── Section Header ── */
 .section__header {
   text-align: center;
-  margin-bottom: var(--space-4xl);
+  margin-bottom: var(--space-2xl);
 }
 
 .section__tag {

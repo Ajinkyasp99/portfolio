@@ -15,6 +15,13 @@ import { initAnimations, initMagneticButtons } from './js/animations.js';
 import { initNavbar } from './js/navbar.js';
 import { initCursor } from './js/cursor.js';
 import { initTyping } from './js/typing.js';
+import { renderOverview } from './js/overview.js';
+import { renderCaseStudies } from './js/case-studies.js';
+import { initContactCopy } from './js/contact.js';
+import { initSpotlight } from './js/spotlight.js';
+import { yearsOfExperience, yearsLabel } from './data/profile.js';
+import { initEngineeringStack } from './visualizations/engineering-stack.js';
+import { initArchitectureCanvas } from './visualizations/architecture-canvas.js';
 import Lenis from 'lenis';
 import VanillaTilt from 'vanilla-tilt';
 
@@ -60,46 +67,54 @@ function initTilt() {
   });
 }
 
-// ── Dynamic Experience Years Calculator ──
-// Automatically calculates years of experience from the start date
+// ── Dynamic Experience Years ──
+// Derived from the joining date (see data/profile.js) so it never goes stale.
+// Every spot that mentions years is written here, and the stat counter is
+// seeded with the real value up front — it only drops to 0 for the count-up
+// animation once it actually scrolls into view, so it can never be left
+// showing "0+" if that animation doesn't run.
 function initDynamicExperience() {
+  const years = yearsOfExperience();
+  const label = yearsLabel();
+
   const statEl = document.getElementById('stat-years');
-  const bioEl = document.getElementById('dynamic-years');
-  if (!statEl) return;
-
-  const startDate = new Date(statEl.dataset.startDate || '2022-02-01');
-  const now = new Date();
-  const diffMs = now - startDate;
-  const diffYears = diffMs / (1000 * 60 * 60 * 24 * 365.25);
-  const years = Math.floor(diffYears);
-
-  // Update the stat counter's data-count so GSAP animates to the right number
-  statEl.setAttribute('data-count', years);
-
-  // Update the bio text
-  if (bioEl) {
-    bioEl.textContent = `${years}+`;
+  if (statEl) {
+    statEl.setAttribute('data-count', years);
+    statEl.textContent = years;
   }
+
+  document.querySelectorAll('[data-years-label]').forEach((el) => {
+    el.textContent = label;
+  });
 }
 
 // ── Initialize Everything When DOM is Ready ──
 document.addEventListener('DOMContentLoaded', () => {
+  // Content renders (must run before initAnimations/initTilt so their
+  // target elements exist in the DOM)
+  renderOverview('#overview-grid');
+  renderCaseStudies('#projects-grid');
+  initEngineeringStack('#engineering-stack');
+  initArchitectureCanvas('#architecture-canvas', '#architecture-detail');
+
   // Core
   initNavbar();
   initCursor();
   initTyping();
   initDynamicExperience();
   initScrollProgress();
+  initContactCopy();
 
   // GSAP animations
   initAnimations();
   initMagneticButtons();
 
-  // Tilt effect
+  // Tilt effect + cursor spotlight
   initTilt();
+  initSpotlight();
 
-  // Skill tag proficiency tooltip
-  initSkillTooltips();
+  // Hero 3D constellation background — lazy, gated, pausable
+  initHeroConstellation();
 });
 
 // ── Scroll Progress Bar ──
@@ -117,17 +132,44 @@ function initScrollProgress() {
   }, { passive: true });
 }
 
-// ── Skill Tag Proficiency Tooltip ──
-function initSkillTooltips() {
-  const tags = document.querySelectorAll('.skill-tag[data-proficiency]');
-  tags.forEach((tag) => {
-    const proficiency = tag.dataset.proficiency;
-    tag.style.setProperty('--tag-proficiency', `${proficiency}%`);
+// ── Hero 3D Constellation (lazy-loaded, gated, pausable) ──
+// Only for desktop-class pointers, wide viewports, and users who don't
+// prefer reduced motion. Mounts on first intersection, pauses when the
+// hero scrolls out of view, and never blocks initial page render.
+function initHeroConstellation() {
+  const hero = document.getElementById('hero');
+  const canvas = document.getElementById('hero-canvas');
+  if (!hero || !canvas) return;
 
-    // Add a subtle bottom border that fills based on proficiency
-    const fill = document.createElement('span');
-    fill.className = 'skill-tag__fill';
-    fill.style.width = '0%';
-    tag.appendChild(fill);
-  });
+  const eligible =
+    window.matchMedia('(pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    window.innerWidth >= 768;
+
+  if (!eligible) return;
+
+  let controller = null;
+  let loading = false;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(async (entry) => {
+        if (entry.isIntersecting) {
+          if (!controller && !loading) {
+            loading = true;
+            const { initConstellation } = await import('./visualizations/constellation.js');
+            controller = initConstellation(canvas, hero);
+            loading = false;
+          } else if (controller) {
+            controller.start();
+          }
+        } else if (controller) {
+          controller.stop();
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+
+  observer.observe(hero);
 }

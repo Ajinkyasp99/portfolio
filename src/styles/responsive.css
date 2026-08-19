@@ -16,12 +16,34 @@
     display: flex;
   }
 
-  .skills__bento {
+  .hero__content--grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    max-width: 700px;
+  }
+
+  .hero__intro .hero__role-wrapper,
+  .hero__intro .hero__quick-stats,
+  .hero__intro .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__intro .hero__accent-line,
+  .hero__intro .hero__terminal {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero__diagram {
+    margin-top: var(--space-2xl);
+  }
+
+  .overview__grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .skill-card--large,
-  .skill-card--wide {
+  .overview-card--lg,
+  .overview-card--md {
     grid-column: span 2;
   }
 
@@ -35,10 +57,6 @@
 
   .currently__grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .currently__grid .currently__card:last-child {
-    grid-column: span 2;
   }
 }
 
@@ -79,14 +97,13 @@
     justify-content: center;
   }
 
-  .hero__shape--ring {
-    width: 80px;
-    height: 80px;
-    right: 5%;
+  .hero__status {
+    gap: var(--space-sm) var(--space-md);
+    padding: 8px 14px;
   }
 
-  .hero__shape--plus {
-    left: 5%;
+  .hero__diagram {
+    display: none;
   }
 
   .hero__orb--1 {
@@ -115,13 +132,18 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .skills__bento {
+  .overview__grid {
     grid-template-columns: 1fr;
   }
 
-  .skills__bento .skill-card--large,
-  .skills__bento .skill-card--wide {
+  .overview-card--lg,
+  .overview-card--md,
+  .overview-card--sm {
     grid-column: span 1;
+  }
+
+  .architecture-canvas__svg {
+    min-width: 620px;
   }
 
   .projects__grid {
@@ -134,10 +156,6 @@
 
   .currently__grid {
     grid-template-columns: 1fr;
-  }
-
-  .currently__grid .currently__card:last-child {
-    grid-column: span 1;
   }
 
   .timeline {
@@ -156,6 +174,12 @@
 
   .timeline__content {
     padding: var(--space-lg);
+  }
+
+  .contact__panel {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: var(--space-2xl);
   }
 
   .footer__inner {
@@ -215,22 +239,16 @@
     padding: var(--space-xl);
   }
 
-  .contact-link {
-    flex-direction: column;
-    text-align: center;
-    padding: var(--space-xl) var(--space-md);
-    gap: var(--space-sm);
+  .contact-terminal .terminal__body {
+    padding: var(--space-lg);
   }
 
-  .contact-link__icon {
-    margin-bottom: var(--space-xs);
+  .contact-terminal__key {
+    width: 52px;
   }
 
-  .contact-link__value {
+  .contact-terminal__value {
     font-size: 0.85rem;
-    overflow-wrap: anywhere;
-    word-break: normal;
-    line-height: 1.4;
   }
 }
 
