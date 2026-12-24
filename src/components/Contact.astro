@@ -1,0 +1,42 @@
+---
+import { site } from '../data/site';
+
+const bare = (href: string) => href.replace(/^https:\/\/(www\.)?/, '');
+---
+
+<section class="sec" id="contact">
+  <h2>Let’s build something that scales</h2>
+  <p class="lead">If it involves designing something that has to scale, I’d like to hear about it.</p>
+  <ul class="reach">
+    <li>
+      <span>Email</span>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <button type="button" data-copy={site.email} aria-label="Copy email address">Copy</button>
+    </li>
+    <li>
+      <span>Phone</span>
+      <a href={`tel:${site.phone.dial}`}>{site.phone.label}</a>
+      <button type="button" data-copy={site.phone.dial} aria-label="Copy phone number">Copy</button>
+    </li>
+    <li><span>GitHub</span><a href={site.github} target="_blank" rel="noopener">{bare(site.github)}</a></li>
+    <li><span>LinkedIn</span><a href={site.linkedin} target="_blank" rel="noopener">{bare(site.linkedin)}</a></li>
+  </ul>
+  <footer>
+    <span>Designed and built by {site.name}, {new Date().getFullYear()}</span>
+    <a href="#top">Back to the top</a>
+  </footer>
+</section>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Select it';
+      }
+      setTimeout(() => (button.textContent = 'Copy'), 1600);
+    });
+  }
+</script>

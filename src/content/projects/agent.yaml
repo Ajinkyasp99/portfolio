@@ -1,0 +1,15 @@
+order: 2
+title: Energy management AI agent
+state: Working agent
+summary: Ask for plant consumption data in plain language, and the agent fetches it and opens the right dashboard.
+tech: [Python, LLM, Ollama, Hugging Face, Django]
+sections:
+  - heading: Problem
+    text: Plant engineers need to query energy data and move around dashboards without learning the data model or the filters.
+  - heading: Constraints
+    text: It runs on local hardware rather than a hosted API, so model choice and inference had to fit within VRAM limits.
+  - heading: Architecture
+    text: A domain-specific agent layered over the existing Django energy platform, turning natural-language questions into navigation and data retrieval calls.
+  - heading: Decisions
+    text: Local deployment with Ollama and Hugging Face models keeps plant data on-premise, and keeps inference cost and latency predictable.
+result: It retrieves data from natural-language questions and navigates dashboards on its own.

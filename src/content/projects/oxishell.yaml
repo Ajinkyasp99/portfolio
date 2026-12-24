@@ -1,0 +1,17 @@
+order: 4
+title: OxiShell
+state: Open source, version 1.4.0
+summary: A native terminal for Linux and macOS that keeps shells, dev servers and AI coding agents side by side.
+tech: [Rust, GTK4, libadwaita, VTE]
+sections:
+  - heading: What it does
+    text: Each project gets its own workspace of split panes. A badge and a desktop notification tell you when Claude Code or Codex needs a decision.
+  - heading: Built in
+    text: Source Control with editable side-by-side diffs, usage limits for Claude Code and Codex, and a launcher that finds every Docker Compose file in a repository.
+result: Released for Linux and macOS under GPL-3.0.
+link:
+  label: Visit OxiShell
+  href: https://ajinkyasp99.github.io/oxishell/
+image:
+  src: ../../assets/oxishell.webp
+  alt: OxiShell with Claude Code, a passing test run and Codex in split panes

@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+
+const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
+const skills = (await getCollection('skills')).sort(byOrder);
+const usage = (await getCollection('usage')).sort(byOrder);
+
+const list = (items: string[]) =>
+  items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+
+/** "Kafka sits in Distributed systems and Industrial IoT, and I use it in the monitoring pipeline." */
+function describe(tool: string) {
+  const areas = skills.filter(({ data }) => data.tools.includes(tool)).map(({ data }) => data.title);
+  const work = usage.filter(({ data }) => data.tools.includes(tool)).map(({ data }) => data.where);
+  return `${tool} sits in ${list(areas)}${work.length ? `, and I use it in ${list(work)}` : ''}.`;
+}
+---
+
+<section class="sec" id="skills">
+  <h2>What I engineer with</h2>
+  <div id="map">
+    <svg aria-hidden="true"></svg>
+    {
+      skills.map(({ data }) => (
+        <div data-skill>
+          <h3>{data.title}</h3>
+          <p>{data.summary}</p>
+          <ul>
+            {data.tools.map((tool) => (
+              <li>
+                <button type="button" data-tool={tool} data-where={describe(tool)}>
+                  {tool}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <p id="where" class="lead" aria-live="polite">Pick a tool to see everywhere it turns up in my work.</p>
+</section>
+
+<script>
+  import { whenNear } from '../scripts/lib';
+  whenNear('#skills', () => import('../scripts/skills'));
+</script>

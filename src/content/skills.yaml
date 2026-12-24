@@ -1,0 +1,40 @@
+backend:
+  order: 1
+  title: Backend systems
+  summary: The services that own business logic and data, and the request path everything else depends on.
+  tools: [Python, Django, FastAPI, Node.js, NestJS, REST APIs]
+distributed:
+  order: 2
+  title: Distributed systems
+  summary: Decoupling producers from consumers, so a spike in one part doesn’t take down another.
+  tools: [Kafka, Redis, Celery, WebSockets]
+iot:
+  order: 3
+  title: Industrial IoT
+  summary: 'Where physical devices meet software: edge telemetry moving through a stream into storage.'
+  tools: [MQTT, Telegraf, Kafka, InfluxDB]
+data:
+  order: 4
+  title: Data
+  summary: 'Storage shaped to the access pattern: relational for state, time-series for telemetry, cache for speed.'
+  tools: [PostgreSQL, MongoDB, InfluxDB, Redis]
+cloud:
+  order: 5
+  title: Cloud
+  summary: 'Where the backend actually runs: provisioned, networked and kept available.'
+  tools: [AWS EC2, AWS S3, AWS RDS, Docker Swarm]
+devops:
+  order: 6
+  title: DevOps
+  summary: The path from a commit to a running service.
+  tools: [Docker, CI/CD, GitHub Actions]
+ai:
+  order: 7
+  title: AI engineering
+  summary: Local model deployment for domain-specific agents, not just calls to a hosted model.
+  tools: [Ollama, Hugging Face, Local LLMs]
+product:
+  order: 8
+  title: Product engineering
+  summary: Backend, realtime and infrastructure meeting the surface a user actually touches.
+  tools: [React.js, React Native, Django Admin, Dashboards]

@@ -1,0 +1,15 @@
+overlay:
+  order: 1
+  title: P2P overlay for IoT
+  text: Designing the peer-to-peer network for remote access, terminal control and OTA updates.
+  tools: NATS, Django, RabbitMQ
+local-ai:
+  order: 2
+  title: Local AI deployment
+  text: Trying Ollama and Hugging Face models for domain-specific agents that run entirely on local hardware.
+  tools: Ollama, Qwen, VRAM optimization
+data:
+  order: 3
+  title: Data infrastructure at scale
+  text: Working out where Spark or managed Kafka would fit next to what is already in production.
+  tools: Spark, TimescaleDB, AWS MSK, AWS Kinesis
