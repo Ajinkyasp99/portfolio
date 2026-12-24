@@ -1,4 +1,4 @@
-import { pick, random } from '../../lib';
+import { inTurn, random } from '../../lib';
 import { Ink } from '../config';
 import { ASPECT, glyph, onBox, side, Size, snap, type Point, type Shape, type Vec } from './kit';
 
@@ -11,8 +11,8 @@ const CODE = `const ajinkya = {
     "event pipelines",
     "distributed systems",
     "industrial IoT",
-    "local AI",
   ],
+  learning: "local AI",
   openToWork: true,
 };
 
@@ -40,6 +40,9 @@ const keys = ['`1234567890-=', 'QWERTYUIOP[]\\', "ASDFGHJKL;'", 'ZXCVBNM,./'].fl
 );
 for (let i = 0; i < 9; i++) keys.push({ x: -0.32 + i * 0.08, z: 0.66, code: glyph('_') });
 
+const nextLetter = inTurn(() => letters);
+const nextKey = inTurn(() => keys);
+
 /** A point on the open lid: across, up from the hinge, and out from the glass. */
 const onLid = (x: number, up: number, out = 0): Vec => [
   x,
@@ -65,8 +68,8 @@ function trackpad(): Point {
 
 export const laptop: Shape = () => {
   const part = random();
-  if (part < 0.36) {
-    const { column, row, ink, shade, code } = pick(letters);
+  if (part < 0.1) {
+    const { column, row, ink, shade, code } = nextLetter();
     return [
       ...onLid(-0.92 + (column + 0.5) * 0.0835 * ASPECT, 1.19 - row * 0.0845, 0.02 - random() * 0.02),
       shade,
@@ -74,16 +77,16 @@ export const laptop: Shape = () => {
       code,
     ];
   }
-  if (part < 0.5) return frame();
-  if (part < 0.58) {
+  if (part < 0.24) return frame();
+  if (part < 0.38) {
     const dim = onLid(snap(random() * 1.96 - 0.98, 0.05), snap(random() * 1.26 + 0.02, 0.07), -0.04);
     return [...dim, 0.05, Ink.plain, glyph('.'), Size.half];
   }
-  if (part < 0.76) {
-    const { x, z, code } = pick(keys);
+  if (part < 0.44) {
+    const { x, z, code } = nextKey();
     return [x, -0.425 - random() * 0.005, z + 0.01, 1, Ink.plain, code, Size.half];
   }
-  if (part < 0.88) {
+  if (part < 0.95) {
     const { at, edge } = onBox([0, -0.5, 0.42], [1, 0.035, 0.54], 0.05);
     return [...at, edge ? 0.62 : 0.03, Ink.plain, 0, Size.half];
   }

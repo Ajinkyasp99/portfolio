@@ -5,11 +5,6 @@ overlay:
   tools: NATS, Django, RabbitMQ
 local-ai:
   order: 2
-  title: Local AI deployment
-  text: Trying Ollama and Hugging Face models for domain-specific agents that run entirely on local hardware.
+  title: Learning local AI deployment
+  text: Running Ollama and Hugging Face models on local hardware, and learning what it takes to do it well.
   tools: Ollama, Qwen, VRAM optimization
-data:
-  order: 3
-  title: Data infrastructure at scale
-  text: Working out where Spark or managed Kafka would fit next to what is already in production.
-  tools: Spark, TimescaleDB, AWS MSK, AWS Kinesis

@@ -1,6 +1,7 @@
-order: 1
+order: 2
 title: P2P overlay network
 state: Proof of concept
+accent: '#5be3b6'
 summary: Remote access, terminal control and OTA updates for low-end IoT devices, without exposing them to the public internet.
 tech: [NATS, Ansible, RabbitMQ, Django, React.js, Node.js]
 sections:

@@ -33,8 +33,9 @@ export function onSphere(): Vec {
 }
 
 /** A point on the surface of a box, lined up in rows of characters. */
-export function onBox([cx, cy, cz]: Vec, [hx, hy, hz]: Vec, cell: number) {
-  const areas = [hy * hz, hx * hz, hx * hy];
+export function onBox([cx, cy, cz]: Vec, [hx, hy, hz]: Vec, cell: number, lid = 1) {
+  // `lid` lowers the share of the top and bottom, for boxes that hide them.
+  const areas = [hy * hz, hx * hz * lid, hx * hy];
   const roll = random() * (areas[0] + areas[1] + areas[2]);
   const s = random() < 0.3 ? -1 : 1;
   const u = random() * 2 - 1;

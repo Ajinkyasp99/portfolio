@@ -32,11 +32,11 @@ function arrow(): Point {
 export const states: Shape = () => {
   const part = random();
   const { name, ink, at: centre } = pick(STATES);
-  if (part < 0.26) {
+  if (part < 0.08) {
     const [x, y, z] = centre;
     return letter(name, [x - (name.length * CELL * ASPECT) / 2, y, z + 0.115], CELL, ink);
   }
-  if (part < 0.48) return arrow();
+  if (part < 0.2) return arrow();
   const { at, edge, light } = onBox(centre, [0.46, 0.165, 0.09], CELL / 2);
   return [...at, edge ? 0.95 : 0.07 + 0.12 * light, ink, 0, Size.half];
 };

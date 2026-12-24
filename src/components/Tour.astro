@@ -40,20 +40,31 @@ const face = await getImage({ src: portrait, width: 210, height: 210, format: 'w
           <h2>Backend, close to the hardware.</h2>
           <p>
             Software Development Engineer 2 at CarbonMinus, Pune. <span id="years">{yearsLabel()}</span> years of
-            microservices, real-time pipelines and AI models that run on local machines.
+            microservices, real-time data and industrial IoT. Now learning to run AI models locally.
           </p>
           <a href="#experience">My experience</a>
         </div>
         <Image src={portrait} width={210} height={210} densities={[1, 2]} alt="Portrait of Ajinkya Patil" />
       </li>
+      <li class="step" data-scene="window">
+        <div class="copy">
+          <h2>Your agents. One terminal.</h2>
+          <p>
+            OxiShell is the terminal I built to run several coding agents at once. When one needs you, it says which, and one
+            shortcut takes you there.
+          </p>
+          <a href="#oxishell">Try it here</a>
+        </div>
+        <Image src={oxishell} width={560} densities={[1, 2]} alt="OxiShell with Claude Code, a passing test run and Codex in split panes" />
+      </li>
       <li class="step" data-scene="rack">
         <div class="copy">
-          <h2>Every layer has one job.</h2>
+          <h2>The tools I build with.</h2>
           <p>
-            The real-time monitoring pipeline behind CarbonMinus’s platform, taken apart: devices at the bottom, a
-            live dashboard at the top.
+            Python services, event streaming, queues, databases and cloud. I work across the backend, from the API to the
+            servers it runs on.
           </p>
-          <a href="#systems">Run it yourself</a>
+          <a href="#skills">See where I use them</a>
         </div>
       </li>
       <li class="step" data-scene="globe">
@@ -70,10 +81,9 @@ const face = await getImage({ src: portrait, width: 210, height: 210, format: 'w
         <div class="copy">
           <h2>Ask the plant a question.</h2>
           <p>
-            An AI agent, running on local hardware, finds energy data and opens the right dashboard from plain
-            language.
+            How I’m learning local AI: an assistant that runs on local hardware, finds energy data and opens the right dashboard.
           </p>
-          <a href="#agent">Read about the energy agent</a>
+          <a href="#agent">Read about the energy assistant</a>
         </div>
       </li>
       <li class="step" data-scene="states">
@@ -83,28 +93,17 @@ const face = await getImage({ src: portrait, width: 210, height: 210, format: 'w
           <a href="#papers">Read about the paper platform</a>
         </div>
       </li>
-      <li class="step" data-scene="window">
-        <div class="copy">
-          <h2>Your agents. One terminal.</h2>
-          <p>
-            OxiShell is my free, open-source terminal for running shells and AI coding agents side by side on Linux
-            and macOS.
-          </p>
-          <a href="#oxishell">Read about OxiShell</a>
-        </div>
-        <Image src={oxishell} width={560} densities={[1, 2]} alt="OxiShell with Claude Code, a passing test run and Codex in split panes" />
-      </li>
       <li class="step" data-scene="stack">
         <div class="copy">
           <h2>Backend at the core.</h2>
-          <p>Data, streaming, IoT, cloud and local AI all plug into it. Drag to spin the system.</p>
+          <p>Data, streaming, IoT and cloud all plug into it, with local AI as the newest piece. Drag to spin the system.</p>
           <a href="#skills">All the tools</a>
         </div>
       </li>
       <li class="step" data-scene="prompt">
         <div class="copy">
           <h2>Engineering problems are welcome.</h2>
-          <p>Backend, distributed systems, IoT, cloud or AI infrastructure. I’m open to new roles.</p>
+          <p>Backend, distributed systems, IoT or cloud. I’m open to new roles.</p>
           <div class="go"><a class="btn sun" href="#contact">Get in touch</a></div>
         </div>
       </li>
@@ -112,7 +111,10 @@ const face = await getImage({ src: portrait, width: 210, height: 210, format: 'w
     <div id="rail"></div>
     <span id="stat" aria-hidden="true"></span>
     <span id="hint">Click anywhere to break it apart</span>
-    <a class="btn" id="past" href="#projects">Skip <span>the tour</span></a>
+    <div id="leave">
+      <button class="btn" id="auto" type="button" aria-label="Pause the automatic tour"><i></i></button>
+      <a class="btn" id="past" href="#projects">Skip <span>the tour</span></a>
+    </div>
   </div>
 </section>
 

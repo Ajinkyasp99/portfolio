@@ -9,7 +9,7 @@ let cursor = 0;
 const text = (selector: string, root: ParentNode) => $(selector, root).textContent!.trim();
 const projects = $$('[data-project]');
 const projectIds = projects.map((project) => project.id);
-const places = ['projects', 'systems', 'skills', 'experience', 'contact'];
+const places = ['projects', 'skills', 'experience', 'contact'];
 /** Names for `build`, mapped to scenes of the tour. */
 const objects: Record<string, string> = {
   laptop: 'laptop',
@@ -37,12 +37,11 @@ const commands: Record<string, (argument?: string) => string | Promise<string>> 
       'skills              tools by area',
       'contact             how to reach me',
       `build <object>      ${Object.keys(objects).join(', ')}`,
-      'spike               send a burst through the pipeline',
       `goto <section>      ${places.join(', ')}`,
       'clear               clear the screen',
     ].join('\n'),
   whoami: () =>
-    'Ajinkya Patil, Software Development Engineer 2 at CarbonMinus, Pune.\nBackend, distributed systems, industrial IoT and local AI.',
+    'Ajinkya Patil, Software Development Engineer 2 at CarbonMinus, Pune.\nBackend, distributed systems, industrial IoT. Learning local AI.',
   ls: () => projects.map((p) => `${p.id.padEnd(10)} ${text('h3', p)} (${text('.state', p).toLowerCase()})`).join('\n'),
   cat: (id = '') => {
     const project = projects.find((p) => p.id === id);
@@ -67,10 +66,6 @@ const commands: Record<string, (argument?: string) => string | Promise<string>> 
     if (!Object.hasOwn(objects, name)) return `build: try ${Object.keys(objects).join(', ')}`;
     const tour = await import('./tour');
     return tour.jumpTo(objects[name]) ? `Building the ${name} above.` : 'The scene is off on this device.';
-  },
-  spike: async () => {
-    (await import('./pipeline')).spike();
-    return go('systems');
   },
   goto: (id = '') => (places.includes(id) ? go(id) : `goto: try ${places.join(', ')}`),
   clear: () => {

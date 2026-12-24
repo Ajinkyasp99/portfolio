@@ -1,4 +1,4 @@
-import { clamp, pick, random } from '../../lib';
+import { clamp, inTurn, random } from '../../lib';
 import { Ink } from '../config';
 import type { Shape } from './kit';
 
@@ -52,8 +52,10 @@ export async function readPortrait(src: string) {
   }
 }
 
+const nextCell = inTurn(() => cells);
+
 export const portrait: Shape = () => {
-  const [x, y, shade] = pick(cells);
+  const [x, y, shade] = nextCell();
   const relief = 0.34 * Math.max(0, 0.9 - x * x - (y - 0.2) ** 2 * 0.8);
   return [x, y, relief - random() * 0.02, shade, Ink.plain];
 };

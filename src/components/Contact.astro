@@ -5,8 +5,20 @@ const bare = (href: string) => href.replace(/^https:\/\/(www\.)?/, '');
 ---
 
 <section class="sec" id="contact">
-  <h2>Let’s build something that scales</h2>
-  <p class="lead">If it involves designing something that has to scale, I’d like to hear about it.</p>
+  <div class="closing">
+    <div>
+      <h2>Let’s build something that scales</h2>
+      <p class="lead">If it involves designing something that has to scale, I’d like to hear about it.</p>
+      <div class="go">
+        <a class="btn sun" href={`mailto:${site.email}`}>Email me</a>
+        <button class="btn" id="load" type="button">Double the traffic</button>
+      </div>
+    </div>
+    <div class="cluster">
+      <div class="demo" data-diagram="scale" aria-hidden="true"></div>
+      <p id="load-said" class="soft" aria-live="off"></p>
+    </div>
+  </div>
   <ul class="reach">
     <li>
       <span>Email</span>
@@ -28,6 +40,9 @@ const bare = (href: string) => href.replace(/^https:\/\/(www\.)?/, '');
 </section>
 
 <script>
+  import { whenNear } from '../scripts/lib';
+  whenNear('#contact', () => import('../scripts/scale'));
+
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
     button.addEventListener('click', async () => {
       try {

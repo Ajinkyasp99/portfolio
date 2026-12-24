@@ -2,6 +2,7 @@ import { $, $$ } from './lib';
 
 /** Lights up a tool everywhere it appears and joins the places with a line. */
 const map = $('#map');
+const board = map.parentElement!;
 const svg = $<SVGSVGElement>('svg', map);
 const where = $('#where');
 const buttons = $$<HTMLButtonElement>('button', map);
@@ -28,6 +29,7 @@ function show(button: HTMLButtonElement) {
   active = button.dataset.tool!;
   for (const other of buttons) other.classList.toggle('hot', other.dataset.tool === active);
   where.textContent = button.dataset.where!;
+  board.style.setProperty('--lit', getComputedStyle(button).getPropertyValue('--key'));
   drawLines();
 }
 

@@ -1,0 +1,113 @@
+---
+/**
+ * A small working model of what OxiShell is for: an agent in another workspace stops to ask,
+ * the window says so, and one press takes you to it. States are the ones OxiShell reports.
+ */
+const workspaces = [
+  {
+    repo: 'atlas-api',
+    name: 'Cache expiry',
+    agents: [
+      {
+        name: 'Claude Code',
+        task: 'Add expiry to the cache, with tests',
+        steps: ['Read src/cache.rs', 'Updated src/cache.rs', 'Wrote tests/cache.rs'],
+        ask: 'cargo test --test cache',
+        result: 'test result: ok. 5 passed',
+      },
+      {
+        name: 'Codex',
+        task: 'Review the token refresh path',
+        steps: ['Searched for TokenStore', 'Edited src/auth.rs'],
+        ask: 'cargo clippy',
+        result: 'No warnings',
+      },
+    ],
+  },
+  {
+    repo: 'atlas-web',
+    name: 'Checkout page',
+    agents: [
+      {
+        name: 'Codex',
+        task: 'Fix the checkout form',
+        steps: ['Read src/Checkout.tsx', 'Edited src/Checkout.tsx'],
+        ask: 'npm test',
+        result: '12 tests passed',
+      },
+    ],
+  },
+  {
+    repo: 'dev-infra',
+    name: 'Health checks',
+    agents: [
+      {
+        name: 'Grok Build',
+        task: 'Update health checks',
+        steps: ['Read compose.yaml', 'Edited compose.yaml'],
+        ask: 'docker compose config',
+        result: 'Configuration is valid',
+      },
+    ],
+  },
+];
+---
+
+<div class="oxi" data-oxi>
+  <div class="oxi-top">
+    <p data-notice aria-live="polite">All agents are working</p>
+    <button type="button" data-jump disabled>Jump to it <kbd>Ctrl+Shift+U</kbd></button>
+  </div>
+  <div class="oxi-side" role="group" aria-label="Workspaces">
+    {
+      workspaces.map(({ repo, name, agents }, i) => (
+        <button type="button" data-workspace={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <span>{repo}</span>
+          <b>{name}</b>
+          <small data-summary>{agents.length === 1 ? '1 agent' : `${agents.length} agents`} running</small>
+        </button>
+      ))
+    }
+  </div>
+  <div class="oxi-main">
+    {
+      workspaces.map(({ agents }, i) => (
+        <div class="oxi-panes" data-panes={i} hidden={i > 0}>
+          {agents.map(({ name, task, steps, ask, result }) => (
+            <div class="pane" data-agent={name} data-ask={ask} data-result={result} data-state="running">
+              <p class="strip" data-strip>
+                Running
+              </p>
+              <p class="who">
+                <b>{name}</b>
+              </p>
+              <p class="task">{task}</p>
+              <ul data-steps>
+                {steps.map((step) => (
+                  <li>{step}</li>
+                ))}
+              </ul>
+              <div class="ask" data-question hidden>
+                <p>
+                  Run this command? <code>{ask}</code>
+                </p>
+                <button type="button" data-answer="yes">
+                  Yes
+                </button>
+                <button type="button" data-answer="no">
+                  No
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+<p class="oxi-note soft" data-note>A working model with sample output. Wait for an agent to ask, then jump to it.</p>
+
+<script>
+  import { whenNear } from '../scripts/lib';
+  whenNear('[data-oxi]', () => import('../scripts/oxishell'));
+</script>

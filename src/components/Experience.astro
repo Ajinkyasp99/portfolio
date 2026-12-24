@@ -3,54 +3,57 @@ import { getCollection } from 'astro:content';
 
 const roles = (await getCollection('roles')).sort((a, b) => a.data.order - b.data.order);
 const bench = (await getCollection('bench')).sort((a, b) => a.data.order - b.data.order);
-const jobs = roles.filter(({ data }) => data.kind === 'work');
 ---
 
 <section class="sec" id="experience">
   <h2>Experience and education</h2>
-  <ol class="years">
+  <ol class="log">
+    <li class="open">
+      <div class="commit">
+        <h3>On the bench now</h3>
+        <p>Not committed yet</p>
+      </div>
+      <ul class="bench">
+        {
+          bench.map(({ data }) => (
+            <li>
+              <h4>{data.title}</h4>
+              <p>{data.text}</p>
+              <p class="t">{data.tools}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </li>
     {
       roles.map(({ data }) => (
-        <li class:list={{ now: data.kind === 'work' }}>
-          <b>{data.title}</b>
-          {data.dates}
+        <li class={data.kind}>
+          <div class="commit">
+            <h3>{data.title}</h3>
+            <p>{data.dates}</p>
+            {data.note && <p>{data.note}</p>}
+          </div>
+          {data.highlights.length > 0 && (
+            <div class="diff">
+              <ul>
+                {data.highlights.map((text) => (
+                  <li>{text}</li>
+                ))}
+              </ul>
+              {data.stack.length > 0 && (
+                <dl>
+                  {data.stack.map(({ label, items }) => (
+                    <div>
+                      <dt>{label}</dt>
+                      <dd>{items}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
+          )}
         </li>
       ))
     }
   </ol>
-  <div class="roles">
-    {
-      jobs.map(({ data }) => (
-        <div>
-          <h3>{data.heading}</h3>
-          {data.note && <p class="soft note">{data.note}</p>}
-          <ul>
-            {data.highlights.map((text) => <li>{text}</li>)}
-          </ul>
-          {data.stack.length > 0 && (
-            <div class="stack">
-              {data.stack.map(({ label, items }) => (
-                <p>
-                  <b>{label}</b>
-                  {items}
-                </p>
-              ))}
-            </div>
-          )}
-        </div>
-      ))
-    }
-  </div>
-  <h3 class="bench-title">On the bench now</h3>
-  <div class="bench">
-    {
-      bench.map(({ data }) => (
-        <div>
-          <h4>{data.title}</h4>
-          <p>{data.text}</p>
-          <p class="t">{data.tools}</p>
-        </div>
-      ))
-    }
-  </div>
 </section>

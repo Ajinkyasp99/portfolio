@@ -42,21 +42,22 @@ vec3 paint(float shade, float ink) {
 void main() {
   vec4 from = unpack(a.w), to = unpack(b.w);
 
-  // Every character leaves at its own moment.
-  float t = clamp(progress * 1.55 - dice.w * .55, 0., 1.);
+  // The object comes loose as a wave from one side to the other, with a little scatter.
+  float order = clamp(.5 + .3 * a.x - .2 * a.y, 0., 1.);
+  float t = clamp(progress * 1.36 - mix(order, dice.w, .3) * .36, 0., 1.);
   t = t * t * (3. - 2. * t);
   vec3 p = mix(place(a.xyz, from.y, poseA, turnA), place(b.xyz, to.y, poseB, turnB), t);
 
-  // Scrolling: swirl outwards, strongest half way.
+  // Scrolling: open out and turn as one body, strongest half way.
   float air = 4. * t * (1. - t);
   float luck = fract(dice.w * 57.31);
   vec3 away = normalize(dice.xyz + vec3(0., 0., .25));
   vec2 centre = mix(poseA.xy, poseB.xy, t);
-  float angle = air * (.5 + luck * 1.6);
+  float angle = air * (.55 + luck * .35);
   p.xy = centre + mat2(cos(angle), sin(angle), -sin(angle), cos(angle)) * (p.xy - centre);
-  p += away * air * (.18 + 1.25 * luck * luck + .35 * luck);
-  p.x -= air * .35 * luck;
-  p += air * .16 * vec3(sin(p.y * 4. + time * .7), cos(p.x * 4. - time * .6), sin(p.x * 3. + p.y * 3.));
+  p += away * air * (.1 + .85 * luck * luck);
+  // Neighbours drift the same way, like something carried by a current.
+  p += air * .24 * vec3(sin(p.y * 2.1 + time * .5), cos(p.x * 2.1 - time * .45), sin(p.x * 1.6 + p.y * 1.6));
 
   // Clicking: a quick blast that settles again.
   float x = blast * 2.4;
@@ -83,8 +84,12 @@ void main() {
   float alpha = opacity * (1. - .88 * loose * smoothstep(navTop - .05, navTop + .03, gl_Position.y));
   float overCaption = smoothstep(0., .3, dot(gl_Position.xy, caption.xy) + caption.z);
   alpha *= 1. - .93 * min(1., max(intro * 3., hit * 1.6)) * overCaption;
-  alpha *= 1. - loose * (1. - luck) * .35;
+  // Two in three fade while in the air, so a burst stays light.
+  alpha *= 1. - min(1., max(air * 1.15, hit * 1.6) + intro) * step(.34, fract(dice.w * 91.7));
 
+  // The letter changes half way, while it is faint.
+  float change = (t - .5) * 9.;
+  alpha *= 1. - .85 * exp(-change * change);
   vec4 current = t < .5 ? from : to;
   vec3 still = mix(paint(from.x, from.y), paint(to.x, to.y), t);
   color = vec4(mix(still, paint(.8, current.y), loose * .75), alpha);
@@ -98,6 +103,7 @@ varying vec4 color;
 varying vec2 glyphAndTile;
 uniform sampler2D atlas;
 uniform float fill;
+uniform float light;
 
 void main() {
   vec2 p = gl_PointCoord;
@@ -108,5 +114,6 @@ void main() {
   float alpha = max(ink, tile) * color.a;
   if (alpha < .06) discard;
   vec3 c = mix(color.rgb * fill, color.rgb * (1. + fill * .5), tile > 0. ? ink : 1.);
-  gl_FragColor = vec4(c * alpha, alpha);
+  alpha = min(1., alpha * light);
+  gl_FragColor = vec4(min(c * light, 1.) * alpha, alpha);
 }`;

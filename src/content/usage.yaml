@@ -4,17 +4,31 @@ p2p:
   tools: [Django, React.js, Node.js]
 agent:
   order: 2
-  where: the energy AI agent
+  where: the energy data assistant
   tools: [Python, Ollama, Hugging Face, Django, Local LLMs]
 papers:
   order: 3
   where: the research platform
   tools: [Django, PostgreSQL, REST APIs, Celery]
-monitoring:
+backend:
   order: 4
-  where: the monitoring pipeline
-  tools: [MQTT, Kafka, Telegraf, InfluxDB, Celery, WebSockets, Python, Docker Swarm, Dashboards]
-job:
-  order: 5
-  where: my work at CarbonMinus
-  tools: [JavaScript, Node.js, React.js, PostgreSQL, MongoDB, Redis, Docker]
+  where: my backend work
+  tools:
+    [
+      Celery,
+      Dashboards,
+      Docker,
+      Docker Swarm,
+      InfluxDB,
+      JavaScript,
+      Kafka,
+      MongoDB,
+      MQTT,
+      Node.js,
+      PostgreSQL,
+      Python,
+      React.js,
+      Redis,
+      Telegraf,
+      WebSockets,
+    ]

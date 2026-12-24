@@ -31,11 +31,16 @@ export interface Scene {
   spin?: number;
   /** Brightness of the block behind each character. */
   fill?: number;
+  /** Brightness of the characters. Scenes without it use `LIGHT`. */
+  light?: number;
 }
+
+/** Makes the objects stand out from the server aisle behind them. 1 shows the colours as they are. */
+export const LIGHT = 1.5;
 
 export const SCENES = {
   laptop: { glow: Ink.function, cell: 0.084, at: [0.7, 0.5, 1], narrow: 0.92, turn: [0.3, -0.4] },
-  portrait: { glow: Ink.plain, cell: 0.027, at: [0.71, 0.49, 1.1], narrow: 1, turn: [0, -0.14], fill: 0.5 },
+  portrait: { glow: Ink.plain, cell: 0.027, at: [0.71, 0.49, 1.1], narrow: 1, turn: [0, -0.14], fill: 0.5, light: 1.12 },
   rack: { glow: Ink.string, cell: 0.092, at: [0.695, 0.49, 0.9], narrow: 0.94, turn: [0.2, -0.52] },
   globe: { glow: Ink.type, cell: 0.048, at: [0.7, 0.5, 0.92], narrow: 0.92, turn: [0.25, 0.3], spin: 0.2 },
   chip: { glow: Ink.string, cell: 0.092, at: [0.7, 0.5, 0.92], narrow: 0.92, turn: [0.66, 0.52] },
@@ -49,7 +54,7 @@ export type SceneName = keyof typeof SCENES;
 export const sceneOf = (name: SceneName): Scene => SCENES[name];
 
 /** Characters on screen. Phones get fewer. */
-export const COUNT = Math.min(innerWidth, innerHeight) < 620 ? 24000 : 46000;
+export const COUNT = Math.min(innerWidth, innerHeight) < 620 ? 5000 : 8000;
 
 /** Same condition as tour.css: the caption goes above the object. */
 export const narrow = matchMedia('(max-width: 800px), (max-aspect-ratio: 1/1)');

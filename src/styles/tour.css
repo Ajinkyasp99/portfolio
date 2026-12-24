@@ -55,7 +55,7 @@
 }
 #art,
 #rail,
-#past,
+#leave,
 #hint,
 #stat {
   display: none;
@@ -175,10 +175,11 @@
   width: clamp(20px, 2.4vw, 34px);
 }
 #rail i {
+  --wait: 0;
   display: block;
   height: 5px;
   border-radius: 3px;
-  background: #ffffff4d;
+  background: linear-gradient(90deg, #ffffffa6 calc(var(--wait) * 100%), #ffffff4d 0);
   overflow: hidden;
 }
 #rail b {
@@ -188,12 +189,35 @@
   transform: scaleX(0);
   transform-origin: left;
 }
-#tour.on #past {
-  display: inline-flex;
-  gap: 0.3em;
+#tour.on #leave {
+  display: flex;
+  gap: 8px;
   position: absolute;
   right: var(--edge);
   bottom: 22px;
+}
+#past {
+  gap: 0.3em;
+}
+/* Pause, two bars; play, a triangle. */
+#auto {
+  width: 48px;
+  padding: 0;
+  justify-content: center;
+}
+#auto i {
+  width: 12px;
+  height: 14px;
+  border: solid currentColor;
+  border-width: 0 4px;
+}
+#auto.paused i {
+  border: 0;
+  width: 14px;
+  height: 16px;
+  margin-left: 3px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 #tour.on #hint {
   display: block;
@@ -239,7 +263,12 @@
 }
 @media (max-width: 520px) {
   /* Makes room for the marks. */
-  #tour.on #past span {
-    display: none;
+  /* The marks get a row of their own, above the buttons. */
+  #tour.on #rail {
+    right: var(--edge);
+    bottom: 66px;
+  }
+  #rail button {
+    flex: 1;
   }
 }

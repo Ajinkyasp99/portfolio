@@ -7,8 +7,8 @@ const links = $$<HTMLAnchorElement>('#links a');
 const sections = links.map((link) => $(link.hash));
 
 function update() {
-  // The bar is clear over the tour and solid over the text below it.
-  const overText = tour.classList.contains('on') ? tour.getBoundingClientRect().bottom < 80 : scrollY > 40;
+  // The bar is clear over the tour, and solid before the tour's own buttons slide under it.
+  const overText = tour.classList.contains('on') ? tour.getBoundingClientRect().bottom < 160 : scrollY > 40;
   bar.classList.toggle('deep', overText);
 
   const current = sections.findLastIndex((section) => section.getBoundingClientRect().top < innerHeight * 0.45);

@@ -16,7 +16,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 66px;
   background: var(--canvas);
 }
 body {
@@ -125,6 +125,9 @@ button {
 .btn:hover {
   background: #2c2c33;
 }
+[hidden] {
+  display: none !important;
+}
 .btn:active {
   scale: 0.97;
 }
@@ -156,7 +159,7 @@ button {
     border-color 0.25s;
 }
 #nav.deep {
-  background: #000000eb;
+  background: #000000f7;
   border-color: var(--line);
 }
 #nav .me {

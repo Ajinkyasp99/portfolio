@@ -3,7 +3,6 @@ engineer:
   kind: work
   title: Software Development Engineer 2, CarbonMinus
   dates: May 2022 to present
-  heading: As an engineer
   note: CarbonMinus was formerly known as Enerlly.
   highlights:
     - Deployed multi-node Docker Swarm setups to orchestrate services for scalability and availability.
@@ -13,9 +12,9 @@ engineer:
     - label: Languages and frameworks
       items: Python, JavaScript, Node.js, Django, Flask, React.js
     - label: Databases
-      items: PostgreSQL, SQLite, MongoDB, Redis, InfluxDB, TimescaleDB, DolphinDB
+      items: PostgreSQL, SQLite, MongoDB, Redis, InfluxDB, DolphinDB
     - label: Streaming and IoT
-      items: MQTT, AWS IoT Core, Kafka, Telegraf, Spark
+      items: MQTT, AWS IoT Core, Kafka, Telegraf
     - label: Infrastructure and tooling
       items: Docker Swarm, Chronograf
 intern:
@@ -23,7 +22,6 @@ intern:
   kind: work
   title: Software Developer Intern, CarbonMinus
   dates: Feb to Apr 2022
-  heading: As an intern
   highlights:
     - Learned Django from scratch and shipped production features.
     - Fetched real-time sensor data and sent it to the cloud.

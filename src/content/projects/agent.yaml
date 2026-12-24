@@ -1,6 +1,7 @@
-order: 2
-title: Energy management AI agent
-state: Working agent
+order: 3
+title: Energy data assistant
+state: Learning project
+accent: '#ffbd6b'
 summary: Ask for plant consumption data in plain language, and the agent fetches it and opens the right dashboard.
 tech: [Python, LLM, Ollama, Hugging Face, Django]
 sections:

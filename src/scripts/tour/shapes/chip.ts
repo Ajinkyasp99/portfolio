@@ -43,17 +43,17 @@ function trace(): Point {
 
 export const chip: Shape = () => {
   const part = random();
-  if (part < 0.12) {
+  if (part < 0.08) {
     const spot = () => snap(random() * 2.4 - 1.2, 0.11);
     return [spot(), BOARD - 0.1, spot(), 0.2, Ink.type, glyph('+'), Size.half];
   }
-  if (part < 0.34) return trace();
-  if (part < 0.6) {
+  if (part < 0.24) return trace();
+  if (part < 0.58) {
     const { at, edge, light } = onBox([0, BOARD, 0], [0.64, 0.08, 0.64], 0.046);
     return [...at, edge ? 0.8 : 0.08 + 0.14 * light, Ink.plain, 0, Size.half];
   }
-  if (part < 0.68) return letter('LOCAL AI', [-0.245, BOARD + 0.12, 0.47], 0.092, Ink.plain);
-  if (part < 0.76) {
+  if (part < 0.61) return letter('LOCAL AI', [-0.245, BOARD + 0.12, 0.47], 0.092, Ink.plain);
+  if (part < 0.72) {
     const { at, edge, light } = onBox([0, BOARD + 0.12, -0.06], [0.34, 0.03, 0.34], 0.046);
     return [...at, edge ? 0.95 : 0.3 * light, Ink.number, 0, Size.half];
   }

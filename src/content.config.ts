@@ -10,12 +10,29 @@ const projects = defineCollection({
       order: z.number(),
       title: z.string(),
       state: z.string(),
+      /** Colour of its diagram, the same as its scene in the tour. */
+      accent: z.string().regex(/^#[0-9a-f]{6}$/),
       summary: z.string(),
       tech: z.array(z.string()),
-      sections: z.array(z.object({ heading: z.string(), text: z.string() })),
+      sections: z.array(z.object({ heading: z.string(), text: z.string() })).default([]),
+      /** The lead project only: why it exists, and its features with a picture each. */
+      pitch: z.string().optional(),
+      features: z
+        .array(
+          z.object({
+            heading: z.string(),
+            text: z.string(),
+            image: image(),
+            alt: z.string(),
+            /** Part of the picture to zoom in on: x and y in percent, then how much. */ focus: z
+              .tuple([z.number(), z.number(), z.number()])
+              .default([50, 50, 1]),
+          }),
+        )
+        .default([]),
       /** Where the project stands today. Keep it honest: no invented metrics. */
       result: z.string(),
-      link: z.object({ label: z.string(), href: z.url() }).optional(),
+      links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
       image: z.object({ src: image(), alt: z.string() }).optional(),
     }),
 });
@@ -28,7 +45,6 @@ const roles = defineCollection({
     kind: z.enum(['work', 'education']),
     title: z.string(),
     dates: z.string(),
-    heading: z.string().optional(),
     note: z.string().optional(),
     highlights: z.array(z.string()).default([]),
     stack: z.array(z.object({ label: z.string(), items: z.string() })).default([]),
@@ -47,6 +63,8 @@ const skills = defineCollection({
     order: z.number(),
     title: z.string(),
     summary: z.string(),
+    /** Colour of its keys. */
+    colour: z.string().regex(/^#[0-9a-f]{6}$/),
     tools: z.array(z.string()),
   }),
 });
@@ -57,18 +75,4 @@ const usage = defineCollection({
   schema: z.object({ order: z.number(), where: z.string(), tools: z.array(z.string()) }),
 });
 
-/** Stations of the monitoring pipeline. Positions are [x, y] in percent. */
-const pipeline = defineCollection({
-  loader: file('src/content/pipeline.yaml'),
-  schema: z.object({
-    order: z.number(),
-    name: z.string(),
-    text: z.string(),
-    builtWith: z.string().optional(),
-    to: z.array(z.string()),
-    wide: z.tuple([z.number(), z.number()]),
-    narrow: z.tuple([z.number(), z.number()]),
-  }),
-});
-
-export const collections = { projects, roles, bench, skills, usage, pipeline };
+export const collections = { projects, roles, bench, skills, usage };
