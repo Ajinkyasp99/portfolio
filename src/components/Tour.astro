@@ -1,0 +1,129 @@
+---
+import { getImage, Image } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
+import oxishell from '../assets/oxishell.webp';
+import { yearsLabel } from '../data/profile.js';
+
+// The scene reads this copy pixel by pixel, so it stays small.
+const face = await getImage({ src: portrait, width: 210, height: 210, format: 'webp', quality: 90 });
+---
+
+{/* Each step names the object it shows. The order here is the order of the tour. */}
+<section id="tour" aria-label="Tour" data-face={face.src} data-window={oxishell.src}>
+  {/* Runs before the steps are parsed, so they are never painted in one layout and moved to another.
+      If the scene never reports in, they go back to being a plain, readable list. */}
+  <script is:inline>
+    if (window.WebGLRenderingContext) {
+      const tour = document.getElementById('tour');
+      tour.classList.add('on');
+      setTimeout(() => tour.dataset.ready || tour.classList.remove('on'), 8000);
+    }
+  </script>
+  <div class="stage">
+    <div id="art" aria-hidden="true"></div>
+    <ol>
+      <li class="step now" data-scene="laptop">
+        <div class="copy">
+          <h1>Ajinkya Patil</h1>
+          <p>
+            I build the backends that carry a reading from a device in the field to someone’s screen. Scroll, and
+            watch the code rebuild itself.
+          </p>
+          <div class="go">
+            <a class="btn sun" href="#projects">See the work</a>
+            <a class="btn" href="#contact">Get in touch</a>
+          </div>
+        </div>
+      </li>
+      <li class="step" id="about" data-scene="portrait">
+        <div class="copy">
+          <h2>Backend, close to the hardware.</h2>
+          <p>
+            Software Development Engineer 2 at CarbonMinus, Pune. <span id="years">{yearsLabel()}</span> years of
+            microservices, real-time data and industrial IoT. Now learning to run AI models locally.
+          </p>
+          <a href="#experience">My experience</a>
+        </div>
+        <Image src={portrait} width={210} height={210} densities={[1, 2]} alt="Portrait of Ajinkya Patil" />
+      </li>
+      <li class="step" data-scene="window">
+        <div class="copy">
+          <h2>Your agents. One terminal.</h2>
+          <p>
+            OxiShell is the terminal I built to run several coding agents at once. When one needs you, it says which, and one
+            shortcut takes you there.
+          </p>
+          <a href="#oxishell">Try it here</a>
+        </div>
+        <Image src={oxishell} width={560} densities={[1, 2]} alt="OxiShell with Claude Code, a passing test run and Codex in split panes" />
+      </li>
+      <li class="step" data-scene="rack">
+        <div class="copy">
+          <h2>The tools I build with.</h2>
+          <p>
+            Python services, event streaming, queues, databases and cloud. I work across the backend, from the API to the
+            servers it runs on.
+          </p>
+          <a href="#skills">See where I use them</a>
+        </div>
+      </li>
+      <li class="step" data-scene="globe">
+        <div class="copy">
+          <h2>Reach any device, expose none.</h2>
+          <p>
+            A peer-to-peer overlay network gives low-end IoT devices remote access and OTA updates without opening
+            them to the internet.
+          </p>
+          <a href="#p2p">Read about the P2P overlay</a>
+        </div>
+      </li>
+      <li class="step" data-scene="chip">
+        <div class="copy">
+          <h2>Ask the plant a question.</h2>
+          <p>
+            How I’m learning local AI: an assistant that runs on local hardware, finds energy data and opens the right dashboard.
+          </p>
+          <a href="#agent">Read about the energy assistant</a>
+        </div>
+      </li>
+      <li class="step" data-scene="states">
+        <div class="copy">
+          <h2>Every paper has a next step.</h2>
+          <p>A research platform that models review as an explicit state machine, from submission to publication.</p>
+          <a href="#papers">Read about the paper platform</a>
+        </div>
+      </li>
+      <li class="step" data-scene="stack">
+        <div class="copy">
+          <h2>Backend at the core.</h2>
+          <p>Data, streaming, IoT and cloud all plug into it, with local AI as the newest piece. Drag to spin the system.</p>
+          <a href="#skills">All the tools</a>
+        </div>
+      </li>
+      <li class="step" data-scene="prompt">
+        <div class="copy">
+          <h2>Engineering problems are welcome.</h2>
+          <p>Backend, distributed systems, IoT or cloud. I’m open to new roles.</p>
+          <div class="go"><a class="btn sun" href="#contact">Get in touch</a></div>
+        </div>
+      </li>
+    </ol>
+    <div id="rail"></div>
+    <span id="stat" aria-hidden="true"></span>
+    <span id="hint">Click anywhere to break it apart</span>
+    <div id="leave">
+      <button class="btn" id="auto" type="button" aria-label="Pause the automatic tour"><i></i></button>
+      <a class="btn" id="past" href="#projects">Skip <span>the tour</span></a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { yearsLabel } from '../data/profile.js';
+
+  // The page may have been built before the last work anniversary.
+  document.getElementById('years')!.textContent = yearsLabel();
+
+  // Let the text paint first; the scene is an enhancement.
+  requestAnimationFrame(() => setTimeout(() => import('../scripts/tour').then((tour) => tour.start())));
+</script>

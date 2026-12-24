@@ -1,0 +1,16 @@
+order: 2
+title: P2P overlay network
+state: Proof of concept
+accent: '#5be3b6'
+summary: Remote access, terminal control and OTA updates for low-end IoT devices, without exposing them to the public internet.
+tech: [NATS, Ansible, RabbitMQ, Django, React.js, Node.js]
+sections:
+  - heading: Problem
+    text: Low-end devices in the field have no reliable way to be reached, updated or monitored without being exposed directly to the internet.
+  - heading: Constraints
+    text: They are resource-constrained and often sit behind NAT, so the design has to avoid public exposure and tolerate unreliable links.
+  - heading: Architecture
+    text: A peer-to-peer overlay gives each device a private, routable address on a virtual network reachable from a central control plane, instead of port-forwarding or a VPN per device.
+  - heading: Decisions
+    text: Evaluating NATS and RabbitMQ for control-plane messaging and Ansible for repeatable provisioning. The overlay layer handles IP range allocation and secure device identification.
+result: Overlay architecture, IP allocation strategy and secure device identification are validated ahead of field rollout.

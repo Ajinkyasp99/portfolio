@@ -1,0 +1,38 @@
+engineer:
+  order: 1
+  kind: work
+  title: Software Development Engineer 2, CarbonMinus
+  dates: May 2022 to present
+  note: CarbonMinus was formerly known as Enerlly.
+  highlights:
+    - Deployed multi-node Docker Swarm setups to orchestrate services for scalability and availability.
+    - Built REST APIs with WebSockets for live alerts, and Kafka for data streaming.
+    - Improved performance with Redis caching and Celery background processing.
+  stack:
+    - label: Languages and frameworks
+      items: Python, JavaScript, Node.js, Django, Flask, React.js
+    - label: Databases
+      items: PostgreSQL, SQLite, MongoDB, Redis, InfluxDB, DolphinDB
+    - label: Streaming and IoT
+      items: MQTT, AWS IoT Core, Kafka, Telegraf
+    - label: Infrastructure and tooling
+      items: Docker Swarm, Chronograf
+intern:
+  order: 2
+  kind: work
+  title: Software Developer Intern, CarbonMinus
+  dates: Feb to Apr 2022
+  highlights:
+    - Learned Django from scratch and shipped production features.
+    - Fetched real-time sensor data and sent it to the cloud.
+    - Built a custom test runner and a subscription billing module.
+degree:
+  order: 3
+  kind: education
+  title: Bachelor of Engineering, TSSM’s Pd. Vasantdada Patil Institute of Technology, Pune
+  dates: 2018 to 2021
+diploma:
+  order: 4
+  kind: education
+  title: Diploma, G.H. Raisoni Polytechnic, Jalgaon
+  dates: 2015 to 2018

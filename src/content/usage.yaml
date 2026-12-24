@@ -1,0 +1,34 @@
+p2p:
+  order: 1
+  where: the P2P overlay
+  tools: [Django, React.js, Node.js]
+agent:
+  order: 2
+  where: the energy data assistant
+  tools: [Python, Ollama, Hugging Face, Django, Local LLMs]
+papers:
+  order: 3
+  where: the research platform
+  tools: [Django, PostgreSQL, REST APIs, Celery]
+backend:
+  order: 4
+  where: my backend work
+  tools:
+    [
+      Celery,
+      Dashboards,
+      Docker,
+      Docker Swarm,
+      InfluxDB,
+      JavaScript,
+      Kafka,
+      MongoDB,
+      MQTT,
+      Node.js,
+      PostgreSQL,
+      Python,
+      React.js,
+      Redis,
+      Telegraf,
+      WebSockets,
+    ]

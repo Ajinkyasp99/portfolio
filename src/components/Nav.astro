@@ -1,0 +1,20 @@
+---
+import { nav, site } from '../data/site';
+---
+
+<nav id="nav" aria-label="Main">
+  <a class="me" href="#top">{site.name}</a>
+  <ul id="links">
+    {nav.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+  </ul>
+  <details class="menu" id="menu">
+    <summary>Menu</summary>
+    <ul>
+      {nav.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+  </details>
+</nav>
+
+<script>
+  import '../scripts/nav';
+</script>

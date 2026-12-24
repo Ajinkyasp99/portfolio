@@ -1,0 +1,28 @@
+---
+const tries = ['cat oxishell', 'skills', 'build rack'];
+---
+
+<section class="sec" id="shell">
+  <div class="shell">
+    <div>
+      <h2>Prefer a prompt?</h2>
+      <p class="lead soft intro">The projects are in here too, and a few commands move the page.</p>
+      <div class="go">
+        {tries.map((command) => <button class="btn" type="button" data-run={command}>{command}</button>)}
+      </div>
+    </div>
+    <div class="term">
+      <header>ajinkya@portfolio: ~</header>
+      <div id="out" role="log" aria-label="Terminal output" tabindex="0"></div>
+      <form id="prompt">
+        <label for="cmd">$</label>
+        <input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command" placeholder="help" />
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { whenNear } from '../scripts/lib';
+  whenNear('#shell', () => import('../scripts/terminal'));
+</script>

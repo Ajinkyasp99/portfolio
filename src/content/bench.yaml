@@ -1,0 +1,10 @@
+overlay:
+  order: 1
+  title: P2P overlay for IoT
+  text: Designing the peer-to-peer network for remote access, terminal control and OTA updates.
+  tools: NATS, Django, RabbitMQ
+local-ai:
+  order: 2
+  title: Learning local AI deployment
+  text: Running Ollama and Hugging Face models on local hardware, and learning what it takes to do it well.
+  tools: Ollama, Qwen, VRAM optimization

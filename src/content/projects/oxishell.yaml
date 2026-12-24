@@ -1,0 +1,36 @@
+order: 1
+title: OxiShell
+state: Open source, version 1.4.0
+accent: '#2fd6b9'
+summary: Run several coding agents at once, and always know which one is waiting for you.
+pitch: An agent that needs a yes can sit unnoticed in another tab. I built OxiShell so that doesn’t happen. The pane, the workspace and your desktop all say who is waiting, and one shortcut takes you there.
+tech: [Rust, GTK4, libadwaita, VTE]
+features:
+  - heading: Start any agent from one place
+    text: Pick Claude Code, Codex, Gemini, Antigravity, OpenCode, Qoder or Grok, set the effort and write the first prompt. Each one gets its own pane beside your shells and dev servers.
+    image: ../../assets/oxishell/launcher.webp
+    focus: [47, 8, 1.5]
+    alt: The OxiShell launcher with a list of agents, an effort setting and a first prompt
+  - heading: Know how much you have left
+    text: The 5-hour and weekly limits for Claude Code and Codex sit in the status bar, with the time they reset.
+    image: ../../assets/oxishell/limits.webp
+    focus: [0, 97, 2]
+    alt: The agent limits panel showing usage for Claude Code and Codex
+  - heading: Read it before you ship it
+    text: Side-by-side diffs mark the changed words. Edit, stage or revert each block, then commit and push from the same window.
+    image: ../../assets/oxishell/diff.webp
+    focus: [100, 12, 1.4]
+    alt: A side-by-side diff of a Rust file in OxiShell
+  - heading: Find any Docker Compose stack
+    text: The launcher lists every Compose file in the repository. Type a service name and press Enter. States and ports stay under the terminal, and a crash raises an alert.
+    image: ../../assets/oxishell/compose-running.webp
+    alt: A Compose stack running in OxiShell with service states and ports below the terminal
+result: Free under GPL-3.0 for Linux and macOS. Native, written in Rust, with no account and no telemetry.
+image:
+  src: ../../assets/oxishell.webp
+  alt: OxiShell with Claude Code, a passing test run and Codex in split panes
+links:
+  - label: Visit OxiShell
+    href: https://ajinkyasp99.github.io/oxishell/
+  - label: Source on GitHub
+    href: https://github.com/Ajinkyasp99/oxishell

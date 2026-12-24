@@ -1,0 +1,16 @@
+order: 4
+title: Research paper platform
+state: Working end to end
+accent: '#ff6e9c'
+summary: Submission and review for academic papers, with a structured workflow and a publishing pipeline.
+tech: [Django, PostgreSQL, REST API, Celery]
+sections:
+  - heading: Problem
+    text: Papers were submitted and reviewed through ad hoc channels, with no structured workflow or audit trail.
+  - heading: Constraints
+    text: It had to support several review stages, with background processing for long-running tasks such as formatting checks.
+  - heading: Architecture
+    text: A Django and PostgreSQL platform with a REST API driving the workflow, and Celery handling asynchronous work.
+  - heading: Decisions
+    text: Review is modelled as an explicit state machine rather than free-form status fields, so the tools always agree with what has actually happened to a paper.
+result: The submission pipeline, review workflow and technical roadmap tooling are built and functioning.
