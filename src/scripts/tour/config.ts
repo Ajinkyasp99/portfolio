@@ -12,6 +12,20 @@ export const Ink = {
   cursor: 7,
 } as const;
 
+/** How a character moves by itself while its object is whole. The shader does the moving. */
+export const Motion = {
+  none: 0,
+  /** Turns around the nearer of the two `FANS`. */
+  fan: 1,
+  /** Travels through the `GATES`, resting between them. Placed as if at the first gate. */
+  travel: 2,
+} as const;
+
+/** Centres of the graphics card's fans. */
+export const FANS = { x: [-0.46, 0.36], y: 0.08 } as const;
+/** Where the first review gate stands, and the step from each gate to the next. */
+export const GATES = { first: [-0.6, -0.42, 0.6], step: [0.4, 0.28, -0.45], count: 4 } as const;
+
 export const INK_RGB = ['#ececf0', '#ff6e9c', '#ffbd6b', '#6cb6ff', '#5be3b6', '#b79bff', '#5be3b6', '#ececf0'].map(
   (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)),
 );
@@ -41,12 +55,12 @@ export const LIGHT = 1.5;
 export const SCENES = {
   laptop: { glow: Ink.function, cell: 0.084, at: [0.7, 0.5, 1], narrow: 0.92, turn: [0.3, -0.4] },
   portrait: { glow: Ink.plain, cell: 0.027, at: [0.71, 0.49, 1.1], narrow: 1, turn: [0, -0.14], fill: 0.5, light: 1.12 },
-  rack: { glow: Ink.string, cell: 0.092, at: [0.695, 0.49, 0.9], narrow: 0.94, turn: [0.2, -0.52] },
+  layers: { glow: Ink.type, cell: 0.1, at: [0.7, 0.48, 0.9], narrow: 0.92, turn: [0.42, -0.5] },
   globe: { glow: Ink.type, cell: 0.048, at: [0.7, 0.5, 0.92], narrow: 0.92, turn: [0.25, 0.3], spin: 0.2 },
-  chip: { glow: Ink.string, cell: 0.092, at: [0.7, 0.5, 0.92], narrow: 0.92, turn: [0.66, 0.52] },
-  states: { glow: Ink.keyword, cell: 0.098, at: [0.7, 0.5, 1], narrow: 0.92, turn: [0.12, -0.42] },
+  gpu: { glow: Ink.number, cell: 0.092, at: [0.7, 0.5, 1.05], narrow: 0.92, turn: [0.2, -0.5] },
+  gates: { glow: Ink.keyword, cell: 0.1, at: [0.7, 0.49, 0.93], narrow: 0.9, turn: [0.14, -0.2] },
   window: { glow: Ink.function, cell: 0.06, at: [0.67, 0.5, 0.86], narrow: 0.84, turn: [0.09, -0.3] },
-  stack: { glow: Ink.number, cell: 0.05, at: [0.695, 0.5, 0.86], narrow: 0.86, turn: [0.4, 0.2], spin: 0.13 },
+  reactor: { glow: Ink.number, cell: 0.092, at: [0.695, 0.5, 0.94], narrow: 0.88, turn: [0.4, 0.2], spin: 0.13 },
   prompt: { glow: Ink.function, cell: 0.06, at: [0.7, 0.5, 0.96], narrow: 0.92, turn: [0.12, -0.5] },
 } satisfies Record<string, Scene>;
 

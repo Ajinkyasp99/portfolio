@@ -132,7 +132,8 @@ function paint(dt: number) {
     (size / height) * 2,
   ];
   const placed = poses.map(inScene);
-  const stretch = (name: SceneName) => (name === 'rack' ? lerp(0.8, 1, smooth((presence(name) - 0.55) / 0.45)) : 1);
+  // The layers pull apart as they arrive.
+  const stretch = (name: SceneName) => (name === 'layers' ? lerp(0.6, 1, smooth((presence(name) - 0.55) / 0.45)) : 1);
 
   engine!.clear();
   if (ready || (engine!.has(names[i]) && engine!.has(names[i + 1]))) {
@@ -173,10 +174,10 @@ function paint(dt: number) {
     shot.style.transform = `translate(${x - 720}px, ${y - 450}px) scale(${(size * 2.5) / 1440}) rotateX(${-rx}rad) rotateY(${ry}rad)`;
   }
 
-  const showLabels = settled ? smooth((presence('stack') - 0.8) / 0.2) : 0;
+  const showLabels = settled ? smooth((presence('reactor') - 0.8) / 0.2) : 0;
   labelsShown = lerp(labelsShown, showLabels, dt ? ease(9, dt) : 1);
-  const [cx, cy, size] = placed[nearest('stack')];
-  const [rx, ry] = turns[nearest('stack')];
+  const [cx, cy, size] = placed[nearest('reactor')];
+  const [rx, ry] = turns[nearest('reactor')];
   updateLabels(
     labelsShown,
     dt,

@@ -14,12 +14,12 @@ const places = ['projects', 'skills', 'experience', 'contact'];
 const objects: Record<string, string> = {
   laptop: 'laptop',
   face: 'portrait',
-  rack: 'rack',
+  layers: 'layers',
   globe: 'globe',
-  chip: 'chip',
-  states: 'states',
+  gpu: 'gpu',
+  gates: 'gates',
   oxishell: 'window',
-  stack: 'stack',
+  reactor: 'reactor',
   prompt: 'prompt',
 };
 

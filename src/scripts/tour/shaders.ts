@@ -1,6 +1,12 @@
+import { FANS, GATES } from './config';
+
+/** A number as the shader language writes it. */
+const float = (v: number) => v.toFixed(4);
+const vec3 = (v: readonly number[]) => `vec3(${v.map(float).join(', ')})`;
+
 /**
  * Each character is one point. `a` and `b` hold its place in the current and the next object:
- * x, y, z and a packed number with shade, colour, character and size (see `pack` in engine.ts).
+ * x, y, z and a packed number with shade, colour, character, size and motion (see `pack` in engine.ts).
  */
 export const VERTEX = `
 precision highp float;
@@ -14,10 +20,32 @@ varying vec2 glyphAndTile;
 
 // shade, ink, glyph, size
 vec4 unpack(float w) {
+  w = mod(w, 4096.);
   float size = floor(w / 1024.); w -= size * 1024.;
   float glyph = floor(w / 8.); w -= glyph * 8.;
   float ink = floor(w);
   return vec4(w - ink, ink, glyph, size < .5 ? 1. : size < 1.5 ? .5 : .34);
+}
+
+float motionOf(float w) { return floor(w / 4096.); }
+
+// How far the paper is, counted in gates, and how visible. It rests between two gates, moves on
+// through the next, fades out after the last one and starts again before the first.
+vec2 journey() {
+  float beat = time * .42 + 1.;
+  float stop = mod(floor(beat), ${float(GATES.count + 1)});
+  float go = smoothstep(.4, 1., fract(beat));
+  float seen = stop < .5 ? smoothstep(0., .35, fract(beat)) : stop > ${float(GATES.count - 0.5)} ? 1. - go : 1.;
+  return vec2(stop - .5 + go * (stop > ${float(GATES.count - 0.5)} ? .5 : 1.), seen);
+}
+
+vec3 move(vec3 p, float motion) {
+  if (motion > 1.5) return p + ${vec3(GATES.step)} * journey().x;
+  if (motion < .5) return p;
+  vec2 hub = vec2(p.x < ${float((FANS.x[0] + FANS.x[1]) / 2)} ? ${float(FANS.x[0])} : ${float(FANS.x[1])}, ${float(FANS.y)});
+  float c = cos(time * 2.4), s = sin(time * 2.4);
+  vec2 arm = p.xy - hub;
+  return vec3(hub + vec2(arm.x * c + arm.y * s, arm.y * c - arm.x * s), p.z);
 }
 
 vec3 place(vec3 p, float ink, vec4 pose, vec2 turn) {
@@ -46,7 +74,8 @@ void main() {
   float order = clamp(.5 + .3 * a.x - .2 * a.y, 0., 1.);
   float t = clamp(progress * 1.36 - mix(order, dice.w, .3) * .36, 0., 1.);
   t = t * t * (3. - 2. * t);
-  vec3 p = mix(place(a.xyz, from.y, poseA, turnA), place(b.xyz, to.y, poseB, turnB), t);
+  vec2 motion = vec2(motionOf(a.w), motionOf(b.w));
+  vec3 p = mix(place(move(a.xyz, motion.x), from.y, poseA, turnA), place(move(b.xyz, motion.y), to.y, poseB, turnB), t);
 
   // Scrolling: open out and turn as one body, strongest half way.
   float air = 4. * t * (1. - t);
@@ -86,6 +115,9 @@ void main() {
   alpha *= 1. - .93 * min(1., max(intro * 3., hit * 1.6)) * overCaption;
   // Two in three fade while in the air, so a burst stays light.
   alpha *= 1. - min(1., max(air * 1.15, hit * 1.6) + intro) * step(.34, fract(dice.w * 91.7));
+
+  vec2 travels = step(1.5, motion);
+  alpha *= mix(1., journey().y, mix(travels.x, travels.y, t));
 
   // The letter changes half way, while it is faint.
   float change = (t - .5) * 9.;

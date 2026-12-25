@@ -1,7 +1,7 @@
 import { clamp, lerp, random } from '../../lib';
 
-/** x, y, z, shade 0 to 1, colour, character code (0 picks one by shade), size. */
-export type Point = [number, number, number, number, number, number?, number?];
+/** x, y, z, shade 0 to 1, colour, character code (0 picks one by shade), size, motion (see `Motion`). */
+export type Point = [number, number, number, number, number, number?, number?, number?];
 export type Vec = [number, number, number];
 /** Returns one random character of the object. Called once for every character on screen. */
 export type Shape = () => Point;
@@ -71,3 +71,30 @@ export function letter(text: string, [x, y, z]: Vec, cell: number, ink: number):
   while (text[i] === ' ');
   return [x + (i + 0.5) * cell * ASPECT, y, z - random() * 0.02, 1, ink, glyph(text[i])];
 }
+
+/** Picks one part of an object at random, by weight. */
+export function mix(...parts: [weight: number, shape: Shape][]): Shape {
+  const total = parts.reduce((sum, [weight]) => sum + weight, 0);
+  return () => {
+    let roll = random() * total;
+    for (const [weight, shape] of parts) if ((roll -= weight) < 0) return shape();
+    return parts[0][1]();
+  };
+}
+
+/** A line of readable text, centred on x. */
+export const words =
+  (text: string, [x, y, z]: Vec, cell: number, ink: number): Shape =>
+  () =>
+    letter(text, [x - (text.length * cell * ASPECT) / 2, y, z], cell, ink);
+
+/** A box with bright edges and dim faces. */
+export const block =
+  (at: Vec, half: Vec, ink: number, edge: number, face: number): Shape =>
+  () => {
+    const p = onBox(at, half, 0.046);
+    return [...p.at, p.edge ? edge : face + face * p.light, ink, 0, Size.half];
+  };
+
+/** One of `count` evenly spaced angles around a circle. */
+export const stepAngle = (count: number) => (Math.floor(random() * count) / count) * TAU;

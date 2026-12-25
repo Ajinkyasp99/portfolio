@@ -13,10 +13,10 @@ const FONT = '"Geist Mono Variable", ui-monospace, Menlo, Consolas, monospace';
 /** Lets the page breathe between chunks of work. */
 const pause = () => new Promise<void>((resolve) => setTimeout(resolve));
 
-function pack([x, y, z, shade, ink, code = 0, size = 0]: Point, into: Float32Array, i: number) {
+function pack([x, y, z, shade, ink, code = 0, size = 0, motion = 0]: Point, into: Float32Array, i: number) {
   const s = clamp(shade, 0, 0.99);
   const character = code || glyph(SHADES[clamp(Math.floor(s * 17 + random() * 4), 0, SHADES.length - 1)]);
-  into.set([x, y, z, s + ink + 8 * character + 1024 * size], i * 4);
+  into.set([x, y, z, s + ink + 8 * character + 1024 * size + 4096 * motion], i * 4);
 }
 
 /** Draws the characters. Knows nothing about scrolling or the page. */

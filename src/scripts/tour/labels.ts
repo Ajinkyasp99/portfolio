@@ -1,6 +1,6 @@
 import { clamp, ease, lerp } from '../lib';
 import { narrow } from './config';
-import { PARTS } from './shapes/stack';
+import { PARTS } from './shapes/reactor';
 import type { Vec } from './shapes/kit';
 
 interface Label {
@@ -16,7 +16,7 @@ export function createLabels(parent: HTMLElement) {
   const labels: Label[] = PARTS.map(({ name, at: [x, y, z] }) => {
     const element = Object.assign(document.createElement('span'), { className: 'tag', textContent: name });
     parent.append(element);
-    return { element, at: [x, y + 0.26, z], depth: 0, width: 0, shown: 0 };
+    return { element, at: [x, y + 0.52, z], depth: 0, width: 0, shown: 0 };
   });
 
   /** `project` turns a point of the object into a stage position and its depth. */
