@@ -178,7 +178,11 @@ export function createDiagram(host: HTMLElement) {
   }
 
   function draw() {
+    // Clear in the canvas's own pixels: zoomed out, a scaled clear would miss the right and bottom.
+    ctx.save();
+    ctx.resetTransform();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
     // Boundaries first, then lines, then the boxes the lines run between.
     const all = [...pieces.values()];
     all.filter(isBack).forEach(drawPiece);

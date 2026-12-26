@@ -1,9 +1,9 @@
 /** Facts used in more than one place: page metadata, contact section, footer. */
 export const site = {
   name: 'Ajinkya Patil',
-  title: 'Ajinkya Patil | Backend and IoT engineer',
+  title: 'Ajinkya Patil | Software Engineer, Backend and Distributed Systems',
   description:
-    'Portfolio of Ajinkya Patil, Software Development Engineer 2 in Pune: microservices, real-time data and industrial IoT. Currently learning local AI deployment.',
+    'Software Development Engineer 2 in Pune. I build backends, event pipelines and real-time systems with Python, Kafka and Docker, and I made OxiShell and OxiDeck.',
   /** Typed one after another on the laptop that opens the tour. */
   learned: ['Python', 'Django', 'FastAPI', 'Kafka', 'Redis', 'PostgreSQL', 'InfluxDB', 'MQTT', 'Docker Swarm', 'React.js', 'Rust', 'Kotlin'],
   /** The same, for the three lines of its list of things built. */
