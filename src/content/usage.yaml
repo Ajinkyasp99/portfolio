@@ -14,8 +14,16 @@ oxideck:
   order: 4
   where: OxiDeck
   tools: [WebSockets]
-backend:
+whisperwave:
   order: 5
+  where: WhisperWave
+  tools: [React.js]
+ice:
+  order: 6
+  where: Ice Suffering
+  tools: [GitHub Actions]
+backend:
+  order: 7
   where: my backend work
   tools:
     [

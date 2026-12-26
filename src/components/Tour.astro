@@ -4,7 +4,9 @@ import portrait from '../assets/portrait.jpg';
 import oxideck from '../assets/oxideck.webp';
 import deckPhone from '../assets/oxideck/phone.webp';
 import deckTablet from '../assets/oxideck/approve.webp';
+import ice from '../assets/ice.webp';
 import oxishell from '../assets/oxishell.webp';
+import whisperwave from '../assets/whisperwave.webp';
 import { yearsLabel } from '../data/profile.js';
 
 // The scene reads this copy pixel by pixel, so it stays small.
@@ -77,6 +79,28 @@ const screens = await Promise.all([
           <a href="#oxideck">See how it works</a>
         </div>
         <Image src={oxideck} width={560} densities={[1, 2]} alt="OxiDeck on the laptop with paired devices, agents and the shared shelf" />
+      </li>
+      <li class="step" data-scene="waves">
+        <div class="copy">
+          <h2>Send a message as sound.</h2>
+          <p>
+            WhisperWave turns text into chirps that one device plays and another one hears. No Wi-Fi link, no Bluetooth, no
+            pairing.
+          </p>
+          <a href="#whisperwave">How sound carries text</a>
+        </div>
+        <Image src={whisperwave} width={560} densities={[1, 2]} alt="WhisperWave with its four profiles, the transmitter and the live spectrum" />
+      </li>
+      <li class="step" data-scene="ice">
+        <div class="copy">
+          <h2>One tap, and you’re sliding.</h2>
+          <p>
+            Ice Suffering is a 3D downhill game I built with Godot. Steer Pip the fox, flip for coins and mind the trees, right
+            in the browser.
+          </p>
+          <a href="#ice">See the game</a>
+        </div>
+        <Image src={ice} width={560} densities={[1, 2]} alt="The start screen of Ice Suffering, with Pip on a sled" />
       </li>
       <li class="step" data-scene="layers">
         <div class="copy">

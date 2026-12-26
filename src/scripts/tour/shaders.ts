@@ -1,4 +1,4 @@
-import { FANS, GATES } from './config';
+import { FANS, GATES, SLOPE, WAVES } from './config';
 
 /** A number as the shader language writes it. */
 const float = (v: number) => v.toFixed(4);
@@ -39,13 +39,27 @@ vec2 journey() {
   return vec2(stop - .5 + go * (stop > ${float(GATES.count - 0.5)} ? .5 : 1.), seen);
 }
 
-vec3 move(vec3 p, float motion) {
-  if (motion > 1.5) return p + ${vec3(GATES.step)} * journey().x;
-  if (motion < .5) return p;
+// Where a character is by now, and how visible.
+vec4 move(vec3 p, float motion) {
+  if (motion < .5) return vec4(p, 1.);
+  if (motion > 3.5) {
+    float along = mod(p.z - ${float(SLOPE.from)} - time * ${float(SLOPE.speed)}, ${float(SLOPE.length)});
+    p += vec3(0., ${float(-SLOPE.drop)}, 1.) * (along + ${float(SLOPE.from)} - p.z);
+    return vec4(p, smoothstep(0., .45, along) * smoothstep(0., .3, ${float(SLOPE.length)} - along));
+  }
+  if (motion > 2.5) {
+    vec3 way = p - ${vec3(WAVES.from)};
+    float gone = mod(length(way) + time * ${float(WAVES.speed)}, ${float(WAVES.reach)});
+    return vec4(${vec3(WAVES.from)} + normalize(way) * gone, smoothstep(0., .12, gone) * smoothstep(0., .22, ${float(WAVES.reach)} - gone));
+  }
+  if (motion > 1.5) {
+    vec2 paper = journey();
+    return vec4(p + ${vec3(GATES.step)} * paper.x, paper.y);
+  }
   vec2 hub = vec2(p.x < ${float((FANS.x[0] + FANS.x[1]) / 2)} ? ${float(FANS.x[0])} : ${float(FANS.x[1])}, ${float(FANS.y)});
   float c = cos(time * 2.4), s = sin(time * 2.4);
   vec2 arm = p.xy - hub;
-  return vec3(hub + vec2(arm.x * c + arm.y * s, arm.y * c - arm.x * s), p.z);
+  return vec4(hub + vec2(arm.x * c + arm.y * s, arm.y * c - arm.x * s), p.z, 1.);
 }
 
 vec3 place(vec3 p, float ink, vec4 pose, vec2 turn) {
@@ -74,8 +88,8 @@ void main() {
   float order = clamp(.5 + .3 * a.x - .2 * a.y, 0., 1.);
   float t = clamp(progress * 1.36 - mix(order, dice.w, .3) * .36, 0., 1.);
   t = t * t * (3. - 2. * t);
-  vec2 motion = vec2(motionOf(a.w), motionOf(b.w));
-  vec3 p = mix(place(move(a.xyz, motion.x), from.y, poseA, turnA), place(move(b.xyz, motion.y), to.y, poseB, turnB), t);
+  vec4 movedA = move(a.xyz, motionOf(a.w)), movedB = move(b.xyz, motionOf(b.w));
+  vec3 p = mix(place(movedA.xyz, from.y, poseA, turnA), place(movedB.xyz, to.y, poseB, turnB), t);
 
   // Scrolling: open out and turn as one body, strongest half way.
   float air = 4. * t * (1. - t);
@@ -116,8 +130,7 @@ void main() {
   // Two in three fade while in the air, so a burst stays light.
   alpha *= 1. - min(1., max(air * 1.15, hit * 1.6) + intro) * step(.34, fract(dice.w * 91.7));
 
-  vec2 travels = step(1.5, motion);
-  alpha *= mix(1., journey().y, mix(travels.x, travels.y, t));
+  alpha *= mix(movedA.w, movedB.w, t);
 
   // The letter changes half way, while it is faint.
   float change = (t - .5) * 9.;

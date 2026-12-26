@@ -74,7 +74,7 @@
   border-radius: 6px;
 }
 #tour.on {
-  height: 1200vh;
+  height: 1445vh;
 }
 #tour.on .stage {
   touch-action: pan-y;
@@ -302,6 +302,12 @@
   white-space: nowrap;
 }
 
+/* The marks need the room. */
+@media (max-width: 1000px) {
+  #tour.on #stat {
+    display: none;
+  }
+}
 @media (max-width: 800px), (max-aspect-ratio: 1/1) {
   #tour.on .copy {
     top: 84px;

@@ -20,6 +20,8 @@ const objects: Record<string, string> = {
   gates: 'gates',
   oxishell: 'window',
   oxideck: 'deck',
+  whisperwave: 'waves',
+  ice: 'ice',
   reactor: 'reactor',
   prompt: 'prompt',
 };
@@ -43,7 +45,7 @@ const commands: Record<string, (argument?: string) => string | Promise<string>> 
     ].join('\n'),
   whoami: () =>
     'Ajinkya Patil, Software Development Engineer 2 at CarbonMinus, Pune.\nBackend, distributed systems, industrial IoT. Learning local AI.',
-  ls: () => projects.map((p) => `${p.id.padEnd(10)} ${text('h3', p)} (${text('.state', p).toLowerCase()})`).join('\n'),
+  ls: () => projects.map((p) => `${p.id.padEnd(11)} ${text('h3', p)} (${text('.state', p).toLowerCase()})`).join('\n'),
   cat: (id = '') => {
     const project = projects.find((p) => p.id === id);
     if (!project) return `cat: try ${projectIds.join(', ')}`;

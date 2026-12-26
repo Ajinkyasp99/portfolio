@@ -3,14 +3,14 @@ export const site = {
   name: 'Ajinkya Patil',
   title: 'Ajinkya Patil | Software Engineer, Backend and Distributed Systems',
   description:
-    'Software Development Engineer 2 in Pune. I build backends, event pipelines and real-time systems with Python, Kafka and Docker, and I made OxiShell and OxiDeck.',
+    'Software Development Engineer 2 in Pune. I build backends, event pipelines and real-time systems with Python, Kafka and Docker, and I made OxiShell, OxiDeck and WhisperWave.',
   /** Typed one after another on the laptop that opens the tour. */
   learned: ['Python', 'Django', 'FastAPI', 'Kafka', 'Redis', 'PostgreSQL', 'InfluxDB', 'MQTT', 'Docker Swarm', 'React.js', 'Rust', 'Kotlin'],
   /** The same, for the three lines of its list of things built. */
   builds: [
-    ['event pipelines', 'OxiShell', 'REST APIs'],
+    ['event pipelines', 'OxiShell', 'REST APIs', 'Ice Suffering'],
     ['distributed systems', 'OxiDeck', 'P2P networks'],
-    ['industrial IoT', 'live alerts', 'review workflows'],
+    ['industrial IoT', 'WhisperWave', 'live alerts', 'review workflows'],
   ],
   jobTitle: 'Software Development Engineer 2',
   employer: 'CarbonMinus',

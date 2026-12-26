@@ -1,0 +1,36 @@
+order: 3
+title: WhisperWave
+state: Live in the browser
+accent: '#4cc3ff'
+summary: Send text from one device to another as sound waves, some of them too high for most adults to hear.
+pitch: Two devices in the same room shouldn’t need a network to swap a line of text. WhisperWave turns it into sound that one speaker plays and another microphone reads. No Wi-Fi link, no Bluetooth, no pairing.
+tech: [TypeScript, React.js, Web Audio, AudioWorklet, Signal processing, Tailwind CSS]
+features:
+  - heading: The message is the sound
+    text: Each symbol is a chirp that sweeps the whole band. The receiver squeezes the sweep back into a single peak, so it can read a message that is quieter than the noise around it.
+    image: ../../assets/whisperwave/link.webp
+    alt: WhisperWave with a typed message on the left and the received signal being decoded on the right
+  - heading: Go silent, or go far
+    text: Ghost and Stealth sit between 17 and 20 kHz, for a few metres without a sound most adults would notice. Balanced and Long Range are audible, and are designed to carry across a large room.
+    image: ../../assets/whisperwave.webp
+    focus: [50, 4, 1.08]
+    alt: The four WhisperWave profiles with their frequency band, speed and range
+  - heading: Right, or not shown at all
+    text: Reed–Solomon coding repairs the bytes the room damages. A message appears only after its checksum matches, so noise never turns into text.
+    image: ../../assets/whisperwave/log.webp
+    focus: [10, 72, 1.35]
+    alt: A received message marked clean, with its signal strength and size
+  - heading: Hear what else is in the air
+    text: A live scanner covers everything the microphone can pick up and names what it finds, from mains hum to an ultrasonic beacon. When it spots another WhisperWave, it can tune in by itself.
+    image: ../../assets/whisperwave/scan.webp
+    focus: [4, 92, 1.25]
+    alt: The spectrum scanner detecting a WhisperWave transmission near 19 kHz
+result: Live, with nothing to install. In simulated rooms with heavy echo, every profile decodes at −12 dB and Long Range at −18 dB, below the level of the noise.
+image:
+  src: ../../assets/whisperwave.webp
+  alt: WhisperWave with its four profiles, the transmitter and the live spectrum
+links:
+  - label: Try WhisperWave
+    href: https://ajinkyasp99.github.io/whisperwave/
+  - label: Source on GitHub
+    href: https://github.com/Ajinkyasp99/whisperwave

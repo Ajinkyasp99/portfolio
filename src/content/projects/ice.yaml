@@ -1,0 +1,41 @@
+order: 4
+title: Ice Suffering
+state: Playable in the browser, in development
+accent: '#9aa5ff'
+summary: A 3D downhill game about a fox, a wooden sled and a mountain that never ends.
+pitch: I wanted a game you understand in one tap. Press once and Pip starts to roll. From there it’s you, the ice and a slope that keeps getting faster, until a tree, a rock or a crystal gets in the way.
+tech: [Godot, GDScript, Shaders, WebGL 2, Playwright, GitHub Actions]
+features:
+  - heading: Steer, don’t switch lanes
+    text: Drag a finger or use the arrow keys to carve anywhere on the slope. Hills throw you into the air, and signs warn you about the next bend, drop or jump.
+    image: ../../assets/ice/slope.webp
+    focus: [62, 0, 1.25]
+    alt: Pip the fox sledding down blue ice past pine trees, with a line of coins to the right
+  - heading: Flip for more coins
+    text: Flick up in the air for a back flip, or pull down for a front flip. Each one pays and adds speed, so the risky line is also the fast one.
+    image: ../../assets/ice/flip.webp
+    focus: [60, 0, 1.25]
+    alt: Pip in the air during a back flip, above a trail of coins
+  - heading: Then the jetpack shows up
+    text: It’s rare. The sled drops away and Pip flies for seven seconds along a trail of 40 coins, next to a flock of pink geese.
+    image: ../../assets/ice/jetpack.webp
+    focus: [70, 0, 1.25]
+    alt: Pip flying with a jetpack beside a flock of pink geese
+  - heading: Spend it on the next run
+    text: Coins buy 10 sleds, boards and skis and 6 characters. Every ride has its own speed, glide and income to upgrade, and your progress is saved on the device.
+    image: ../../assets/ice/shop.webp
+    alt: The shop with sleds, boards and skis beside Pip
+  - heading: Drawn by code
+    text: The characters, rides, trees and mountains are all built in code, with no downloaded models. The game’s own data comes to about 0.4 MB on top of the engine.
+    image: ../../assets/ice.webp
+    focus: [20, 60, 1.35]
+    alt: Pip the fox on a wooden sled at the start gate
+result: Free to play on a laptop or phone, with no ads and no account. Automated tests check that the obstacles always leave a way through. Sound and an Android release are still to come.
+image:
+  src: ../../assets/ice.webp
+  alt: The start screen of Ice Suffering, with Pip on a sled and the upgrades for the ride
+links:
+  - label: Play Ice Suffering
+    href: https://ajinkyasp99.github.io/ice_suffering/
+  - label: Source on GitHub
+    href: https://github.com/Ajinkyasp99/ice_suffering
