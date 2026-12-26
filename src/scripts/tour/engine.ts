@@ -109,6 +109,18 @@ export class Engine {
     await pause();
   }
 
+  /** Replaces single characters of an object that has been added. */
+  change(name: SceneName, points: [index: number, point: Point][]) {
+    if (!points.length) return;
+    const { gl } = this;
+    const data = new Float32Array(4);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.shapes.get(name)!);
+    for (const [index, point] of points) {
+      pack(point, data, 0);
+      gl.bufferSubData(gl.ARRAY_BUFFER, index * data.BYTES_PER_ELEMENT * 4, data);
+    }
+  }
+
   has(name: SceneName) {
     return this.shapes.has(name);
   }

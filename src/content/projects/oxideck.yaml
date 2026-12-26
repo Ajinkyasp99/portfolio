@@ -1,0 +1,41 @@
+order: 2
+title: OxiDeck
+state: In active development, version 0.4.0
+accent: '#f08a4b'
+summary: Your Linux laptop, Android phone and tablet, working as one deck.
+pitch: OxiShell tells you which agent is waiting, but only at your desk. OxiDeck brings the question to your phone. Read the full command, allow or deny it, and the agent on the laptop carries on.
+tech: [Rust, GTK4, Tokio, WebSockets, GStreamer, Kotlin, Jetpack Compose]
+features:
+  - heading: Answer your agents from the sofa
+    text: When Claude Code or Codex needs permission, the phone and tablet show the whole command with Allow and Deny. If the connection drops, the agent asks on the laptop instead. Silence never counts as a yes.
+    image: ../../assets/oxideck/approve.webp
+    focus: [6, 12, 1.5]
+    alt: OxiDeck on a tablet, with a command from Claude above Deny and Allow buttons
+  - heading: Use the laptop from the tablet
+    text: Watch its screen live, then tap, type and scroll. The laptop sends at most three frames ahead and skips the rest, so slow Wi-Fi costs frames instead of adding delay.
+    image: ../../assets/oxideck/screen.webp
+    alt: The laptop’s screen on a tablet, with a row of laptop keys below it
+  - heading: And the phone from the laptop
+    text: Open the phone or tablet in a window and use it with your mouse and keyboard. OxiDeck finds the device on the network, and scrcpy does the mirroring.
+    image: ../../assets/oxideck/mirror.webp
+    focus: [50, 40, 1.15]
+    alt: A phone in a window on the laptop, beside volume, lock and navigation buttons
+  - heading: Copy it here, use it there
+    text: A shared shelf keeps the last 50 texts, pictures and files on every device. It skips anything your password manager marks as a password.
+    image: ../../assets/oxideck/shelf.webp
+    focus: [100, 18, 1.4]
+    alt: The shared shelf with a link, a screenshot, a file and notes from three devices
+  - heading: Only your own devices get in
+    text: Pair by scanning a code that works once and expires after two minutes. Each device signs in with a key that never leaves it, and the laptop refuses connections from outside your local network.
+    image: ../../assets/oxideck.webp
+    focus: [4, 6, 1.4]
+    alt: A paired phone and tablet in the OxiDeck app on the laptop
+result: Runs on Ubuntu 24.04 or later and Android 16 or later. Everything stays on your own Wi-Fi, with no account and no cloud.
+image:
+  src: ../../assets/oxideck.webp
+  alt: OxiDeck on the laptop with paired devices, agents and the shared shelf
+links:
+  - label: Visit OxiDeck
+    href: https://ajinkyasp99.github.io/Oxideck/
+  - label: Source on GitHub
+    href: https://github.com/Ajinkyasp99/Oxideck

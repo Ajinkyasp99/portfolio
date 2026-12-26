@@ -19,6 +19,7 @@ const objects: Record<string, string> = {
   gpu: 'gpu',
   gates: 'gates',
   oxishell: 'window',
+  oxideck: 'deck',
   reactor: 'reactor',
   prompt: 'prompt',
 };

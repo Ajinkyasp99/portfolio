@@ -79,7 +79,7 @@ main > .sec:last-of-type {
   width: 100%;
   height: 100%;
 }
-/* The lead project */
+/* The lead projects */
 .opening {
   grid-column: 1/-1;
   display: grid;

@@ -5,6 +5,7 @@ import { COUNT, INK_RGB, LIGHT, narrow, sceneOf, type SceneName } from './config
 import { Engine } from './engine';
 import { createLabels } from './labels';
 import { SHAPES } from './shapes';
+import { retype } from './shapes/laptop';
 import type { Vec } from './shapes/kit';
 import { readPortrait } from './shapes/portrait';
 
@@ -24,10 +25,18 @@ const BLAST = 3.2;
 const CAMERA = 3.4;
 /** Seconds the scene lags behind the scroll position. Takes the steps out of a mouse wheel. */
 const LAG = 0.34;
+/** Pixels to one unit of an object, for the real things drawn with CSS. Same number as in tour.css. */
+const UNIT = 576;
 
 let engine: Engine | null = null;
 let backdrop: CanvasRenderingContext2D;
-let shot: HTMLImageElement;
+/** The real thing, which takes over from the characters of its scene. */
+interface Real {
+  scene: SceneName;
+  element: HTMLElement;
+  shown: number;
+}
+let reals: Real[] = [];
 let marks: HTMLElement[] = [];
 let autoplay: ReturnType<typeof createAutoplay>;
 let updateLabels: ReturnType<typeof createLabels>;
@@ -45,7 +54,6 @@ let intro = calm ? 0 : 1;
 let blast = -1;
 let blastAt = [0, 0];
 let ready = false;
-let shotShown = 0;
 let labelsShown = 0;
 let current = 0;
 const pointer = { x: 0, y: 0, over: false, strength: 0, tiltX: 0, tiltY: 0 };
@@ -153,7 +161,7 @@ function paint(dt: number) {
       fill: lerp(from.fill ?? 0.12, to.fill ?? 0.12, blend),
       light: lerp(from.light ?? LIGHT, to.light ?? LIGHT, blend),
       intro: intro ** 3,
-      opacity: 1 - shotShown,
+      opacity: 1 - Math.max(...reals.map(({ shown }) => shown)),
       navTop: 1 - 140 / height,
       caption: narrow.matches ? [0, 1, 0] : [-1, 0, -0.08],
       mouse: [((pointer.x / width) * 2 - 1) * aspect, 1 - (pointer.y / height) * 2, pointer.strength],
@@ -163,15 +171,18 @@ function paint(dt: number) {
   const nearest = (name: SceneName) => (names[i] === name ? 0 : 1);
   const settled = blast < 0 && ready;
 
-  // The real OxiShell window takes over once its characters have settled.
-  const showShot = settled ? smooth((presence('window') - 0.86) / 0.14) : 0;
-  shotShown = lerp(shotShown, showShot, dt ? ease(7, dt) : 1);
-  shot.style.visibility = shotShown > 0.01 ? 'visible' : 'hidden';
-  if (shotShown > 0.01) {
-    const [x, y, size] = poses[nearest('window')];
-    const [rx, ry] = turns[nearest('window')];
-    shot.style.opacity = String(shotShown);
-    shot.style.transform = `translate(${x - 720}px, ${y - 450}px) scale(${(size * 2.5) / 1440}) rotateX(${-rx}rad) rotateY(${ry}rad)`;
+  // The real OxiShell window and OxiDeck devices take over once their characters have settled.
+  for (const real of reals) {
+    const { scene, element } = real;
+    const show = settled ? smooth((presence(scene) - 0.86) / 0.14) : 0;
+    real.shown = lerp(real.shown, show, dt ? ease(7, dt) : 1);
+    element.style.visibility = real.shown > 0.01 ? 'visible' : 'hidden';
+    if (real.shown <= 0.01) continue;
+    const [x, y, size] = poses[nearest(scene)];
+    const [rx, ry] = turns[nearest(scene)];
+    const scale = size / UNIT;
+    element.style.setProperty('--shown', String(real.shown));
+    element.style.transform = `translate(${x}px, ${y}px) scale3d(${scale}, ${scale}, ${scale}) rotateX(${-rx}rad) rotateY(${ry}rad)`;
   }
 
   const showLabels = settled ? smooth((presence('reactor') - 0.8) / 0.2) : 0;
@@ -257,6 +268,9 @@ function loop(now: number) {
     turn *= Math.exp(-dt * (flying ? 6 : 0.5));
   }
 
+  // Only while the laptop is in view.
+  if (!calm && ready && position * last < 1) engine!.change('laptop', retype(time));
+
   paint(calm ? 0 : dt);
   measure(seconds);
 }
@@ -329,8 +343,16 @@ function build() {
   const back = document.createElement('canvas');
   backdrop = back.getContext('2d')!;
   const world = Object.assign(document.createElement('div'), { id: 'world' });
-  shot = Object.assign(document.createElement('img'), { id: 'win', alt: '' });
-  world.append(shot);
+  const shot = Object.assign(document.createElement('img'), { id: 'win', alt: '' });
+  const devices = Object.assign(document.createElement('div'), {
+    id: 'deck',
+    innerHTML: '<i class="base"></i><img class="laptop" alt=""><img class="tablet" alt=""><img class="phone" alt="">',
+  });
+  world.append(shot, devices);
+  reals = [
+    { scene: 'window', element: shot, shown: 0 },
+    { scene: 'deck', element: devices, shown: 0 },
+  ];
   art.append(back, engine!.canvas, world);
   updateLabels = createLabels(art);
   marks = names.map((name, i) => {
@@ -368,7 +390,9 @@ export async function start() {
     const here = Math.round(goal * last);
     const order = [...names].sort((a, b) => Math.abs(names.indexOf(a) - here) - Math.abs(names.indexOf(b) - here));
     for (const name of order) await engine?.add(name, SHAPES[name]);
-    shot.src = tour.dataset.window!;
+    $<HTMLImageElement>('#win').src = tour.dataset.window!;
+    const screens = tour.dataset.deck!.split(' ');
+    $$<HTMLImageElement>('#deck img').forEach((screen, i) => (screen.src = screens[i]));
     ready = true;
   } catch (error) {
     console.error(error);

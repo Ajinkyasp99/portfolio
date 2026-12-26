@@ -74,7 +74,7 @@
   border-radius: 6px;
 }
 #tour.on {
-  height: 1080vh;
+  height: 1200vh;
 }
 #tour.on .stage {
   touch-action: pan-y;
@@ -104,16 +104,88 @@
 #win {
   pointer-events: none;
   position: absolute;
-  left: 0;
-  top: 0;
+  /* Centred on the corner of the stage; the script moves it from there. */
+  left: -720px;
+  top: -450px;
   width: 1440px;
   height: 900px;
+  opacity: var(--shown);
   border-radius: 14px;
   box-shadow:
     0 0 0 2px #ffffff40,
     0 40px 90px #0009;
   visibility: hidden;
   will-change: transform;
+}
+/* The OxiDeck devices, 576px to a unit. Places and sizes are those in shapes/deck.ts. */
+#deck {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  visibility: hidden;
+  will-change: transform;
+}
+#deck > * {
+  --x: 0;
+  --y: 0;
+  --z: 0;
+  position: absolute;
+  box-sizing: border-box;
+  max-width: none;
+  /* Fades each device by itself: fading the group would flatten it. */
+  opacity: var(--shown);
+  transform: translate(-50%, -50%) translate3d(calc(var(--x) * 576px), calc(var(--y) * -576px), calc(var(--z) * 576px));
+}
+#deck .laptop {
+  --x: -0.1;
+  --y: 0.3;
+  --z: -0.3;
+  width: 990px;
+  height: 635px;
+  border: 14px solid #0c0d0f;
+  border-bottom-width: 20px;
+  border-radius: 18px 18px 5px 5px;
+  box-shadow: 0 0 0 2px #868d96;
+}
+#deck .base {
+  --x: -0.1;
+  --y: -0.255;
+  --z: 0.06;
+  width: 994px;
+  height: 415px;
+  border-radius: 4px 4px 24px 24px;
+  background:
+    linear-gradient(#6d747d, #6d747d) 50% 92% / 300px 120px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 48px, #4c525a 48px 54px) 50% 24px / 870px 210px no-repeat,
+    repeating-linear-gradient(#1a1d21 0 36px, #4c525a 36px 42px) 50% 24px / 870px 210px no-repeat,
+    linear-gradient(#4c525a, #8b929b);
+  transform: translate(-50%, -50%) translate3d(calc(var(--x) * 576px), calc(var(--y) * -576px), calc(var(--z) * 576px))
+    rotateX(90deg);
+}
+#deck .tablet {
+  --x: 0.52;
+  --y: -0.2;
+  --z: 0.52;
+  width: 507px;
+  height: 326px;
+  border: 12px solid #0c0d0f;
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 2px #7f868f,
+    0 24px 60px #000a;
+}
+#deck .phone {
+  --x: -0.7;
+  --y: -0.24;
+  --z: 0.56;
+  width: 230px;
+  height: 496px;
+  border: 8px solid #0c0d0f;
+  border-radius: 34px;
+  box-shadow:
+    0 0 0 3px #949ba4,
+    0 24px 60px #000b;
 }
 #tour.on .step {
   position: absolute;

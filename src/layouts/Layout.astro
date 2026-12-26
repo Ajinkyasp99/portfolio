@@ -35,7 +35,10 @@ const person = {
     <meta name="author" content={site.name} />
     <meta name="theme-color" content="#000000" />
     <link rel="canonical" href={url} />
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    {/* Browsers hold on to icons for a long time. Raise the number when the icon changes. */}
+    <link rel="icon" type="image/png" sizes="96x96" href={`${base}favicon.png?v=3`} />
+    <link rel="icon" type="image/svg+xml" sizes="any" href={`${base}favicon.svg?v=3`} />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png?v=3`} />
     <link rel="sitemap" href={`${base}sitemap-index.xml`} />
     <link rel="preload" as="font" type="font/woff2" href={sans} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={mono} crossorigin />

@@ -1,4 +1,5 @@
 import type { SceneName } from '../config';
+import { deck } from './deck';
 import { gates } from './gates';
 import { globe } from './globe';
 import { gpu } from './gpu';
@@ -18,6 +19,7 @@ export const SHAPES: Record<SceneName, Shape> = {
   gpu,
   gates,
   window: terminal,
+  deck,
   reactor,
   prompt,
 };

@@ -4,6 +4,14 @@ export const site = {
   title: 'Ajinkya Patil | Backend and IoT engineer',
   description:
     'Portfolio of Ajinkya Patil, Software Development Engineer 2 in Pune: microservices, real-time data and industrial IoT. Currently learning local AI deployment.',
+  /** Typed one after another on the laptop that opens the tour. */
+  learned: ['Python', 'Django', 'FastAPI', 'Kafka', 'Redis', 'PostgreSQL', 'InfluxDB', 'MQTT', 'Docker Swarm', 'React.js', 'Rust', 'Kotlin'],
+  /** The same, for the three lines of its list of things built. */
+  builds: [
+    ['event pipelines', 'OxiShell', 'REST APIs'],
+    ['distributed systems', 'OxiDeck', 'P2P networks'],
+    ['industrial IoT', 'live alerts', 'review workflows'],
+  ],
   jobTitle: 'Software Development Engineer 2',
   employer: 'CarbonMinus',
   email: 'ajinkyaspatil99@gmail.com',

@@ -10,8 +10,12 @@ papers:
   order: 3
   where: the research platform
   tools: [Django, PostgreSQL, REST APIs, Celery]
-backend:
+oxideck:
   order: 4
+  where: OxiDeck
+  tools: [WebSockets]
+backend:
+  order: 5
   where: my backend work
   tools:
     [

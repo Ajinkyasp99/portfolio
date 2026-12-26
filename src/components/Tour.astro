@@ -1,15 +1,25 @@
 ---
 import { getImage, Image } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
+import oxideck from '../assets/oxideck.webp';
+import deckPhone from '../assets/oxideck/phone.webp';
+import deckTablet from '../assets/oxideck/approve.webp';
 import oxishell from '../assets/oxishell.webp';
 import { yearsLabel } from '../data/profile.js';
 
 // The scene reads this copy pixel by pixel, so it stays small.
 const face = await getImage({ src: portrait, width: 210, height: 210, format: 'webp', quality: 90 });
+
+/** What the three OxiDeck devices show, about twice the size they are drawn at. */
+const screens = await Promise.all([
+  getImage({ src: oxideck, width: 1280, format: 'webp' }),
+  getImage({ src: deckTablet, width: 800, format: 'webp' }),
+  getImage({ src: deckPhone, width: 400, format: 'webp' }),
+]);
 ---
 
 {/* Each step names the object it shows. The order here is the order of the tour. */}
-<section id="tour" aria-label="Tour" data-face={face.src} data-window={oxishell.src}>
+<section id="tour" aria-label="Tour" data-face={face.src} data-window={oxishell.src} data-deck={screens.map(({ src }) => src).join(' ')}>
   {/* Runs before the steps are parsed, so they are never painted in one layout and moved to another.
       If the scene never reports in, they go back to being a plain, readable list. */}
   <script is:inline>
@@ -56,6 +66,17 @@ const face = await getImage({ src: portrait, width: 210, height: 210, format: 'w
           <a href="#oxishell">Try it here</a>
         </div>
         <Image src={oxishell} width={560} densities={[1, 2]} alt="OxiShell with Claude Code, a passing test run and Codex in split panes" />
+      </li>
+      <li class="step" data-scene="deck">
+        <div class="copy">
+          <h2>Leave the desk. Stay in the loop.</h2>
+          <p>
+            OxiDeck joins a Linux laptop with an Android phone and tablet. Allow or deny what an agent wants to run, and use
+            the laptop’s screen, from the sofa.
+          </p>
+          <a href="#oxideck">See how it works</a>
+        </div>
+        <Image src={oxideck} width={560} densities={[1, 2]} alt="OxiDeck on the laptop with paired devices, agents and the shared shelf" />
       </li>
       <li class="step" data-scene="layers">
         <div class="copy">

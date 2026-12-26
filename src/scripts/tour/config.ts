@@ -60,6 +60,7 @@ export const SCENES = {
   gpu: { glow: Ink.number, cell: 0.092, at: [0.7, 0.5, 1.05], narrow: 0.92, turn: [0.2, -0.5] },
   gates: { glow: Ink.keyword, cell: 0.1, at: [0.7, 0.49, 0.93], narrow: 0.9, turn: [0.14, -0.2] },
   window: { glow: Ink.function, cell: 0.06, at: [0.67, 0.5, 0.86], narrow: 0.84, turn: [0.09, -0.3] },
+  deck: { glow: Ink.string, cell: 0.092, at: [0.705, 0.48, 1.08], narrow: 0.98, turn: [0.2, -0.28] },
   reactor: { glow: Ink.number, cell: 0.092, at: [0.695, 0.5, 0.94], narrow: 0.88, turn: [0.4, 0.2], spin: 0.13 },
   prompt: { glow: Ink.function, cell: 0.06, at: [0.7, 0.5, 0.96], narrow: 0.92, turn: [0.12, -0.5] },
 } satisfies Record<string, Scene>;

@@ -15,7 +15,7 @@ const projects = defineCollection({
       summary: z.string(),
       tech: z.array(z.string()),
       sections: z.array(z.object({ heading: z.string(), text: z.string() })).default([]),
-      /** The lead project only: why it exists, and its features with a picture each. */
+      /** Lead projects only: why it exists, and its features with a picture each. */
       pitch: z.string().optional(),
       features: z
         .array(
